@@ -16,6 +16,12 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 
 ---
 
+## 2026-12-05 — Véspera da apresentação: gráficos de evolução e dados do passado
+
+**Gráficos:** `apresentacao/graficos/evolucao-escuta.png` (frase inteira certa por etapa do Vosk: 24,9% → 75,7% → 82,4% no PC, 79,3% no Pi com ruído) e `evolucao-ia.png` (prova de 72: gemma3:1b 34 → qwen2.5:1.5b 42 → r2 64 → r3 64 → r4 62). Números de `RobotEye/TREINO-E-OTIMIZACAO.md`; `gerarGraficos.py` refaz. A pasta `apresentacao` mora no NAS (`N:\Projetos\SetremRobot`), espelhada pelo Syncthing com `D:\Projetos`.
+
+**Dados de "ontem à noite" para o app:** orquestrador `f9f9874` — `cloud/scripts/publicarHistorico.py` publica no broker uma janela passada (o ingestor grava pelo `ts`), tudo `demo`; `semearDemonstracao.py --fim`; o gerador passou a emitir `robo/telemetria/sistema` no formato do serviço `telemetria`. **Não publicado:** o `cloud/.env` deste PC tem `MQTT_USERNAME`/`MQTT_PASSWORD` vazios, o broker da VM responde `Not authorized`, e a chave SSH do PC não está autorizada para `atlas@100.118.95.115`. Falta a senha do broker (ou a chave em `~atlas/.ssh/authorized_keys`). O deploy do app (patch OTA 2 da 1.3.0+18) terminou com sucesso.
+
 ## 2026-12-04 (noite) — Telemetria da conversa, app 1.3.0 e mapa corrigido
 
 **Escopo:** preparar a apresentação de 05/12: dados novos além da saúde do Pi, app novo, ícone e cores, mapa do vault.
