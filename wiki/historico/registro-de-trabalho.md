@@ -30,6 +30,8 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 
 **Limite:** a telemetria da conversa está **validada em software, não no hardware**. O Pi estava fora do ar (`atlas-pi` offline no Tailscale há 12 dias; `atlas.local` não resolve). As telas do app com escuta e IA usam dados de demonstração.
 
+**Branches (02:40 de 05/12):** RobotEye `main` avançada até a `producao` (`78c8b96`, fast-forward; as branches antigas já estavam contidas por patch-id). App: PR [#19](https://github.com/setrem-robot/aplicativo/pull/19) (telemetria ao vivo, abas se atualizam sozinhas) mesclado por squash em `0b418e3`, 71 testes, patch OTA 2. PRs do Dependabot deixados para depois da apresentação.
+
 **Próximo passo no robô:** ligar, `cd ~/atlas_ai_v2 && git pull --ff-only`, reiniciar o `roboteye`, conversar e conferir com `mosquitto_sub -h 127.0.0.1 -t 'robo/telemetria/#' -v`. Validar com o agente `atlas-validador`.
 
 ---
