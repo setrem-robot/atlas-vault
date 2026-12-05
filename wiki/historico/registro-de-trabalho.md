@@ -2,7 +2,7 @@
 title: "Registro de trabalho"
 tipo: historico
 estado_documental: em_uso
-atualizado: 2026-11-22
+atualizado: 2026-12-04
 tags:
   - atlas
   - historico
@@ -13,6 +13,24 @@ tags:
 Exigido por `AGENTS.md`: cada tarefa que altera software, implanta ou valida deixa uma linha aqui, com escopo, branch e evidência. Entradas mais recentes no topo.
 
 Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[wiki/historico/linha-do-tempo]] e [[wiki/diario/2026-09-09]].
+
+---
+
+## 2026-12-04 (noite) — Telemetria da conversa, app 1.3.0 e mapa corrigido
+
+**Escopo:** preparar a apresentação de 05/12: dados novos além da saúde do Pi, app novo, ícone e cores, mapa do vault.
+
+**Feito:**
+
+- **RobotEye** ([#43](https://github.com/setrem-robot/atlas_ai_v2/pull/43), `producao` `78c8b96`): `core/telemetriaConversa.py` assina o `EventBus` e publica por turno `robo/telemetria/escuta` e `robo/telemetria/ia`. Sem texto falado. Sem broker, não publica e não atrapalha a conversa. 4 testes novos; suíte, ruff e mypy limpos; CI verde nos 5 jobs.
+- **orquestrador** (`b48bfe7`): contrato MQTT com os dois tipos; `telemetriaFalsa.py` gera conversas plausíveis (marcadas `demo`) com os tempos medidos no Pi. API: 40 testes OK. Nada mudou no ingestor nem na API — ambos já aceitavam qualquer `robo/telemetria/<tipo>`.
+- **app** 1.3.0+18 (release com APK): fontes `escuta` e `ia` (chips, cartões, gráficos "Até falar", "Resposta", "Transcrição", resumo nos eventos). Filtro "todas" guardado por versões antigas continua sendo todas. 64 testes, `flutter analyze` limpo. Depois: eixo do gráfico com decimal quando o passo é menor que 1 (repetia "3, 3, 2, 2") — patch OTA.
+- **Antes, na mesma noite:** app 1.2.10+17 trocou o verde de estado por ciano; ícone com os olhos ciano (gradiente #46EBFF → #00AAEB, fundo #0A0E1A) no app, web, macOS, Windows, avatar da organização, README da organização e site.
+- **Vault:** `Mapa do projeto.canvas` refeito. Estava errado em três pontos: a voz aparecia passando pelo MQTT; a telemetria só chegava à nuvem pelo `orquestrador` (não instalado); o serviço `telemetria`, que é o que de fato roda, não aparecia. Imagem em `anexos/mapa-do-projeto.png`, mesmo conserto no diagrama do [[INICIO]].
+
+**Limite:** a telemetria da conversa está **validada em software, não no hardware**. O Pi estava fora do ar (`atlas-pi` offline no Tailscale há 12 dias; `atlas.local` não resolve). As telas do app com escuta e IA usam dados de demonstração.
+
+**Próximo passo no robô:** ligar, `cd ~/atlas_ai_v2 && git pull --ff-only`, reiniciar o `roboteye`, conversar e conferir com `mosquitto_sub -h 127.0.0.1 -t 'robo/telemetria/#' -v`. Validar com o agente `atlas-validador`.
 
 ---
 

@@ -2,7 +2,7 @@
 title: "Estado atual — o que funciona hoje"
 tipo: estado
 estado_documental: revisado
-atualizado: 2026-11-22
+atualizado: 2026-12-04
 tags:
   - atlas
   - estado
@@ -10,7 +10,13 @@ tags:
 
 # Estado atual
 
-Atualizado: **2026-11-22** · [[INICIO|Início]] · [[wiki/planejamento/prioridades|Próximas tarefas]]
+Atualizado: **2026-12-04** · [[INICIO|Início]] · [[wiki/planejamento/prioridades|Próximas tarefas]]
+
+> [!info] Telemetria da conversa e app 1.3.0 (04/12, noite)
+> - **Escuta e IA viram telemetria.** A cara publica `robo/telemetria/escuta` (aceita, palavras, ms, modelo) e `robo/telemetria/ia` (modelo, origem, tempo até falar, tempo total). Só números, **nunca o texto falado**. Ingestor e API já aceitavam qualquer tipo. Código em `producao` ([atlas_ai_v2 #43](https://github.com/setrem-robot/atlas_ai_v2/pull/43)), **ainda não instalado no Pi**: o robô estava desligado (fora do Tailscale desde ~22/11). Instalar: `git pull --ff-only` no Pi e reiniciar o `roboteye`.
+> - **App 1.3.0+18** ([release](https://github.com/setrem-robot/aplicativo/releases/tag/v1.3.0%2B18)): cartões Escuta e IA no "Agora", três gráficos novos no Histórico, resumo nos Eventos. Tudo em ciano (o verde de estado saiu na 1.2.10). Correção do eixo do gráfico vai por patch OTA.
+> - **Ícone** com os olhos ciano em tudo: app, web, desktop, organização no GitHub, site.
+> - Mapa do vault corrigido: a telemetria sobe pela bridge a partir do serviço `telemetria`, não pelo `orquestrador` (que segue não instalado). Ver [[wiki/historico/registro-de-trabalho#2026-12-04 (noite) — Telemetria da conversa, app 1.3.0 e mapa corrigido|registro de 04/12]].
 
 > [!success] IA do robô fechada (22/11, noite)
 > O LLM do Pi é o **`atlas-qwen-r2`**, definitivo do ciclo: Qwen2.5-1.5B-Instruct

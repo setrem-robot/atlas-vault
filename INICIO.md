@@ -44,6 +44,10 @@ Ou abra o **[[Mapa do projeto.canvas\|mapa visual]]** e navegue clicando.
 
 ## O sistema em uma imagem
 
+![[anexos/mapa-do-projeto.png]]
+
+*Gerada do [[Mapa do projeto.canvas|mapa visual]] em 04/12/2026.*
+
 ```mermaid
 flowchart LR
     subgraph CEL["CELULAR"]
@@ -52,7 +56,8 @@ flowchart LR
     subgraph PI["RASPBERRY PI 5"]
         RE["RobotEye<br/>face · voz · IA · escuta"]
         BUS{{"MQTT local<br/>127.0.0.1:1883"}}
-        ORQ["orquestrador<br/>motores · GPS · Wi-Fi"]
+        ORQ["orquestrador<br/>motores · GPS · Wi-Fi<br/>(não instalado)"]
+        TEL["telemetria<br/>saúde do Pi"]
     end
     subgraph NUV["NUVEM"]
         API["API + TimescaleDB"]
@@ -60,9 +65,10 @@ flowchart LR
     PESSOA(["pessoa"])
 
     APP -- "BLE / NUS" --> RE
-    RE -- "robo/comando/entrada" --> BUS
-    BUS --> ORQ
-    ORQ -- "robo/telemetria/#" --> API
+    RE -- "comandos · escuta · ia" --> BUS
+    TEL -- "robo/telemetria/sistema" --> BUS
+    BUS -. "robo/comando/entrada<br/>ninguém lê" .-> ORQ
+    BUS -- "bridge robo/telemetria/#" --> API
     API --> APP
     PESSOA -- "voz" --> RE
     RE -- "resposta falada" --> PESSOA
@@ -71,7 +77,7 @@ flowchart LR
 > [!warning] O elo que ainda falta
 > Os serviços do `orquestrador` **não estão instalados no Pi**. O comando sai do
 > celular, atravessa o BLE, chega ao barramento — e morre ali, porque não há
-> quem consuma. **O robô conversa, mas não anda.**
+> quem consuma. **O robô conversa e manda telemetria, mas não anda.**
 > Detalhe em [[wiki/estado/atual#O que está no ar hoje\|Estado atual]].
 
 ---
