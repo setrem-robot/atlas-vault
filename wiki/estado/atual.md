@@ -2,7 +2,7 @@
 title: "Estado atual — o que funciona hoje"
 tipo: estado
 estado_documental: revisado
-atualizado: 2026-12-04
+atualizado: 2026-12-05
 tags:
   - atlas
   - estado
@@ -10,7 +10,15 @@ tags:
 
 # Estado atual
 
-Atualizado: **2026-12-04** · [[INICIO|Início]] · [[wiki/planejamento/prioridades|Próximas tarefas]]
+Atualizado: **2026-12-05** · [[INICIO|Início]] · [[wiki/planejamento/prioridades|Próximas tarefas]]
+
+> [!todo] Ponto de partida (05/12, dia da apresentação)
+> Tudo está na `main` (RobotEye `main` = `producao` `78c8b96`; app `0b418e3` com patch OTA 2; orquestrador `f9f9874`). Material da apresentação em `N:\Projetos\SetremRobot\apresentacao` (NAS, espelhado em `D:\Projetos` pelo Syncthing): `ROTEIRO-15MIN.md` e `RESUMO-PARA-AMANHA.md`. Pendências, por ordem:
+> 1. **Pi desligado**: instalar a telemetria de escuta/IA (`git pull --ff-only` + reiniciar o `roboteye`) quando ligar.
+> 2. **Senha do broker da VM** fora deste PC: o `orquestrador/cloud/.env` local tem `MQTT_USERNAME`/`MQTT_PASSWORD` vazios (`Not authorized`), e a chave SSH do PC não entra como `atlas@100.118.95.115`. Com ela, `cloud/scripts/publicarHistorico.py` publica dados `demo` de um período passado.
+> 3. **Site no ar ainda verde**: o tema ciano está no repositório; falta copiar `site/` para o servidor (sem acesso daqui).
+> 4. PRs do Dependabot (app #20–24, orquestrador #27, #29–32) adiados para depois da apresentação.
+> Detalhes: [[wiki/historico/registro-de-trabalho#2026-12-05 — Véspera da apresentação: gráficos de evolução e dados do passado|registro de 05/12]].
 
 > [!info] Telemetria da conversa e app 1.3.0 (04/12, noite)
 > - **Escuta e IA viram telemetria.** A cara publica `robo/telemetria/escuta` (aceita, palavras, ms, modelo) e `robo/telemetria/ia` (modelo, origem, tempo até falar, tempo total). Só números, **nunca o texto falado**. Ingestor e API já aceitavam qualquer tipo. Código em `producao` ([atlas_ai_v2 #43](https://github.com/setrem-robot/atlas_ai_v2/pull/43)), **ainda não instalado no Pi**: o robô estava desligado (fora do Tailscale desde ~22/11). Instalar: `git pull --ff-only` no Pi e reiniciar o `roboteye`.
