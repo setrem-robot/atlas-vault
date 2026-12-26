@@ -2,13 +2,16 @@
 title: "Como funciona — do toque à informação"
 tipo: arquitetura
 estado_documental: revisado
-atualizado: 2026-09-09
+atualizado: 2026-12-26
 tags:
   - atlas
   - arquitetura
 ---
 
 # Como funciona — do toque à informação
+
+> [!warning] Caminho do código, não do robô
+> Conferido no código em 26/12/2026 (app `0b418e3`, orquestrador `f9f9874`, RobotEye `78c8b96`). No robô, o comando para no passo 2: roteador e motores não estão instalados. E com esta `main` eles nem ligam (CO-01 em [[wiki/planejamento/prioridades]]).
 
 ## Um comando de frente
 
@@ -26,9 +29,10 @@ Não foram medidas latências entre essas etapas nesta sessão. O tick de 50 ms 
 1. O GPS interpreta NMEA e produz `robo/gps/posicao`.
 2. O orquestrador espelha para `robo/telemetria/gps`.
 3. A bridge leva esse prefixo ao broker remoto; comandos não descem pela bridge configurada.
-4. O ingestor extrai o tipo do tópico e usa `ts` numérico do payload, ou o instante de chegada se esse campo for ausente/inválido.
-5. O registro entra na tabela `telemetria`, mantendo o payload JSONB.
-6. A API consulta o histórico. O app distingue estado atual, trajeto, série e eventos; `idade_s` ajuda a identificar dados antigos.
+4. Hoje só `telemetria` (saúde do Pi) faz esse caminho de verdade, publicando direto em `robo/telemetria/sistema`. O RobotEye também publica direto `escuta` e `ia`, mas essa versão ainda não está no Pi.
+5. O ingestor extrai o tipo do tópico e usa `ts` numérico do payload, ou o instante de chegada se esse campo for ausente/inválido.
+6. O registro entra na tabela `telemetria`, mantendo o payload JSONB.
+7. A API consulta o histórico. O app distingue estado atual, trajeto, série e eventos; `idade_s` ajuda a identificar dados antigos.
 
 ## Três informações diferentes
 
@@ -38,13 +42,13 @@ Não foram medidas latências entre essas etapas nesta sessão. O tick de 50 ms 
 | Comando observado no MQTT/painel | Entrada chegou ao barramento | Roda girou ou posição mudou |
 | Status do serviço de motores | Alvo de ação e velocidades calculadas | Velocidade física medida por encoder |
 
-O código atual não mede posição/encoder dos motores. A navegação, o GPS real e o retorno de execução pertencem às etapas de integração em [[wiki/planejamento/backlog]].
+O código atual não mede posição/encoder dos motores. A navegação, o GPS real e o retorno de execução pertencem às etapas de integração em [[wiki/planejamento/plano-do-projeto]].
 
 ## Fontes e conferência
 
-- [app/lib/services/robot_connection.dart](https://github.com/setrem-robot/aplicativo/blob/44d500160ecf13d7d1db2a4fe0c54052d352c0aa/lib/services/robot_connection.dart)
-- [orquestrador/pi/services/motores/src/motores/main.py](https://github.com/setrem-robot/orquestrador/blob/98ee681498e05426ff47041ae7f8e7ec97d0ffaf/pi/services/motores/src/motores/main.py)
-- [orquestrador/cloud/ingestor/main.py](https://github.com/setrem-robot/orquestrador/blob/98ee681498e05426ff47041ae7f8e7ec97d0ffaf/cloud/ingestor/main.py)
+- [app/lib/services/robotConnection.dart](https://github.com/setrem-robot/aplicativo/blob/0b418e32684b4b6503c750fdcec5ca5ba45e8336/lib/services/robotConnection.dart)
+- [orquestrador/pi/services/motores/src/motores/main.py](https://github.com/setrem-robot/orquestrador/blob/f9f9874666c60cb3bced93d3e2d66c72481a965c/pi/services/motores/src/motores/main.py)
+- [orquestrador/cloud/ingestor/main.py](https://github.com/setrem-robot/orquestrador/blob/f9f9874666c60cb3bced93d3e2d66c72481a965c/cloud/ingestor/main.py)
 
 ---
 [[INICIO|Início]] · [[wiki/meta/fontes|Fontes e limites da documentação]]

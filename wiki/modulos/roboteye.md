@@ -2,7 +2,7 @@
 title: "RobotEye — IA, escuta, voz, face e painel"
 tipo: modulo
 estado_documental: revisado
-atualizado: 2026-11-22
+atualizado: 2026-12-26
 tags:
   - atlas
   - modulo
@@ -10,34 +10,36 @@ tags:
 
 # RobotEye — IA, escuta, voz, face e painel
 
-**Pasta:** `RobotEye` · **Repo:** `atlas_ai_v2` · **Branch local:** `producao`.
+**Pasta:** `RobotEye` · **Repo:** `atlas_ai_v2` · **Branch local:** `producao` (`78c8b96`, igual à `main`). Conferido no código em 26/12/2026. **Essa versão ainda não está no Pi.**
 
 ## Mapa interno
 
 | Área em `src/roboteye` | Papel |
 |---|---|
 | `core/assistant.py`, `core/events.py` | Coordenação da conversa e eventos de estado |
+| `core/contas.py`, `braveza.py`, `piadas.py`, `humor.py` | Respostas prontas e humor, sem modelo |
+| `core/controle.py`, `core/telemetriaConversa.py` | Switch de IA e números da conversa no MQTT |
 | `llm` | Ollama, modelo echo de teste, memória de conversa, persona e reserva |
 | `hearing` | Microfone, gatilho de chamada, Vosk e Whisper |
 | `speech` | Síntese, player, acabamento de áudio, fila de fala e reserva |
 | `face` | Estado visual, animação, expressões, formas e renderização |
 | `web` | Página de configuração/conversa, estado do Pi e comandos |
 | `ble` | NUS no Raspberry Pi e entrega ao broker |
-| `config.py`, `setup_wizard.py` | Configuração centralizada e assistente inicial |
+| `config.py`, `setupWizard.py` | Configuração centralizada e assistente inicial |
 | `diagnostics.py`, `memoria.py`, `radio.py` | Diagnóstico de dependências, RAM e conectividade |
-| `voice_catalog.py`, `voices.py` | Catálogo e escolha de vozes |
+| `voiceCatalog.py`, `voices.py` | Catálogo e escolha de vozes |
 
 ## IA e voz atuais
 
 > [!note] Configuração ativa desde 22/11: `atlas-qwen-r2` no Ollama do próprio Pi, sem IA de rede (`LLM_FALLBACK_HOST` vazio). Ver a seção de 22/11 abaixo.
 
-O código conversa com Ollama e permite trocar de backend. O README descreve uso de `qwen3:8b` em máquina da rede e `gemma3:1b` como reserva local. O padrão da dataclass em `config.py` é `llama3.2:1b`; esses valores não são a configuração ativa do robô. O `.env` real não foi copiado nem usado como prova de implantação.
+O código conversa com Ollama. Sem `LLM_FALLBACK_HOST` só existe um modelo, então o switch Local/Nuvem do app não troca nada (`llm/factory.py`). O padrão da dataclass em `config.py` é `llama3.2:1b`; esses valores não são a configuração ativa do robô. O `.env` real não foi copiado nem usado como prova de implantação.
 
-Os motores de voz incluem Edge, Piper, Kokoro e null. O modo descrito no README privilegia voz online e reserva Piper. A síntese e a resposta trabalham por frases/blocos para reduzir espera. A face reage aos eventos e à amplitude de áudio.
+Os motores de voz incluem Edge, Piper, Kokoro e null. A voz padrão do código é a `francisca` (online) com reserva local; no Pi ficou a `dii` (Piper) desde 16/10. Kokoro e Whisper **não carregam** com o código atual (C-11). A síntese e a resposta trabalham por frases/blocos para reduzir espera. A face reage aos eventos e à amplitude de áudio.
 
-## Mudança mais recente da escuta
+## Escuta com Vosk (09/09)
 
-Em 09/09, `a88c2dd` tornou Vosk o padrão e `e1b26d7` acrescentou silêncio antes da primeira palavra. Whisper continua disponível. Essas mudanças estão em `main` e no conteúdo de `producao` observado.
+Em 09/09, `a88c2dd` tornou Vosk o padrão e `e1b26d7` acrescentou silêncio antes da primeira palavra. Whisper continua no código, mas não carrega hoje (C-11).
 
 O código também inclui sinais sonoros de escuta, finalização por silêncio, controle de concorrência entre escuta e inferência, correções de contexto e `keep_alive`. Há recuperação da captura/saída quando o dispositivo de áudio USB reaparece.
 
@@ -109,9 +111,13 @@ Substitui o item "Modelo local" acima. Fonte: `RobotEye/TREINO-E-OTIMIZACAO.md`
   `gemma3:1b`, `gemma3:4b`, `qwen2.5:1.5b`, `atlas-1b`, Vosk grande e
   faster-whisper. Ver [[wiki/historico/registro-de-trabalho#2026-11-22 (noite) — Fim do treino, respostas sem modelo e Pi enxuto|registro de 22/11 (noite)]].
 
+## Auditoria de 26/12
+
+27 achados em voz, rosto, página, BLE e atualização; 1097 testes passaram na base. Os piores: a Atlas pode ficar surda (C-01, C-02) ou muda (C-03) até reiniciar, e a atualização pode ficar pela metade (C-05, C-06). Parte está corrigida em branch, **sem aprovação**. Lista em [[wiki/planejamento/prioridades#Voz, rosto, página e BLE (C)|Prioridades]]. A frente de IA ainda não entregou relatório.
+
 ## Integrações existentes e ausentes
 
-A ponte BLE publica comandos e o painel usa MQTT para observar/enviar comandos. Portanto, dizer que “o RobotEye não usa MQTT” seria incorreto. **Desde 21/09 a face também consome do barramento:** `core/controle.py` assina `robo/comando/entrada` e trata `{"tipo":"ia",…}` — é o primeiro comando do app que o RobotEye consome diretamente, sem depender do roteador do orquestrador. O que ainda falta é conectar a conversa à telemetria e consumir `robo/voz/falar` para o app pedir fala.
+A ponte BLE publica comandos, a página lê o MQTT só para mostrá-los (`web/comandos.py`) e `core/telemetriaConversa.py` publica os números da escuta e da IA, nunca o texto falado. Portanto, dizer que “o RobotEye não usa MQTT” seria incorreto. **Desde 21/09 a face também consome do barramento:** `core/controle.py` assina `robo/comando/entrada` e trata `{"tipo":"ia",…}` — é o primeiro comando do app que o RobotEye consome diretamente, sem depender do roteador do orquestrador. O que ainda falta é conectar a conversa à telemetria e consumir `robo/voz/falar` para o app pedir fala.
 
 O painel escuta `robo/comando/entrada`; a indicação de comando recebido não é medição do motor. Seus controles e a configuração de PIN pertencem à rede local do robô; não equivalem à API pública da nuvem.
 
@@ -125,11 +131,11 @@ Definir perguntas de referência, registrar transcrição e tempo até primeiro 
 
 ## Fontes e conferência
 
-- [RobotEye/README.md](https://github.com/setrem-robot/atlas_ai_v2/blob/43a6fe025ab5474cc1120d0a71d731392d1234b4/README.md)
-- [RobotEye/src/roboteye/config.py](https://github.com/setrem-robot/atlas_ai_v2/blob/43a6fe025ab5474cc1120d0a71d731392d1234b4/src/roboteye/config.py)
-- [RobotEye/src/roboteye/hearing/vosk_ears.py](https://github.com/setrem-robot/atlas_ai_v2/blob/43a6fe025ab5474cc1120d0a71d731392d1234b4/src/roboteye/hearing/vosk_ears.py)
-- [RobotEye/src/roboteye/web/comandos.py](https://github.com/setrem-robot/atlas_ai_v2/blob/43a6fe025ab5474cc1120d0a71d731392d1234b4/src/roboteye/web/comandos.py)
-- [RobotEye/src/roboteye/core/assistant.py](https://github.com/setrem-robot/atlas_ai_v2/blob/43a6fe025ab5474cc1120d0a71d731392d1234b4/src/roboteye/core/assistant.py)
+- [RobotEye/README.md](https://github.com/setrem-robot/atlas_ai_v2/blob/78c8b96826cedeac27f652d8decb487fb82fcb11/README.md)
+- [RobotEye/src/roboteye/config.py](https://github.com/setrem-robot/atlas_ai_v2/blob/78c8b96826cedeac27f652d8decb487fb82fcb11/src/roboteye/config.py)
+- [RobotEye/src/roboteye/hearing/voskEars.py](https://github.com/setrem-robot/atlas_ai_v2/blob/78c8b96826cedeac27f652d8decb487fb82fcb11/src/roboteye/hearing/voskEars.py)
+- [RobotEye/src/roboteye/web/comandos.py](https://github.com/setrem-robot/atlas_ai_v2/blob/78c8b96826cedeac27f652d8decb487fb82fcb11/src/roboteye/web/comandos.py)
+- [RobotEye/src/roboteye/core/assistant.py](https://github.com/setrem-robot/atlas_ai_v2/blob/78c8b96826cedeac27f652d8decb487fb82fcb11/src/roboteye/core/assistant.py)
 
 ---
 [[INICIO|Início]] · [[wiki/meta/fontes|Fontes e limites da documentação]]

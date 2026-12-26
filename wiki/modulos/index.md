@@ -2,7 +2,7 @@
 title: "Catálogo dos componentes"
 tipo: mapa
 estado_documental: revisado
-atualizado: 2026-09-09
+atualizado: 2026-12-26
 tags:
   - atlas
   - mapa
@@ -17,7 +17,8 @@ tags:
 | Motores | Cinemática, rampa, vigia, simulação e GPIO | [[wiki/modulos/motores]] |
 | GPS | Ler NMEA e publicar posição | [[wiki/modulos/gps]] |
 | Wi-Fi | Configurar NetworkManager e publicar estado | [[wiki/modulos/wifi]] |
-| ESP32 e serial_ingestor | Entrada alternativa/legada | [[wiki/modulos/legado-esp32]] |
+| Telemetria | Publicar a saúde do Pi a cada 30 s; único do corpo instalado no Pi | [[wiki/modulos/orquestrador]] |
+| ESP32 e serial_ingestor | Removidos do repositório em 14/09/2026; só histórico | [[wiki/modulos/legado-esp32]] |
 | RobotEye | IA, voz, face, escuta, BLE e painel | [[wiki/modulos/roboteye]] |
 | Nuvem | Brokers, ingestão, banco, API, túnel e site | [[wiki/modulos/nuvem]] |
 
