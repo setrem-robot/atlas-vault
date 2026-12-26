@@ -38,12 +38,12 @@ Controle e IA podem evoluir em frentes paralelas da equipe; integrar frequenteme
 
 Autonomia para seguir rotas aparece como possibilidade futura porque o protocolo já existe. O usuário não a definiu como requisito obrigatório deste semestre; não foi incluída como condição para concluir a melhoria geral.
 
-[[wiki/planejamento/backlog]] · [[wiki/planejamento/validacao]] · [[wiki/planejamento/equipe-e-entregas]].
+[[wiki/planejamento/plano-do-projeto]] · [[wiki/planejamento/validacao]] · [[wiki/planejamento/equipe-e-entregas]].
 
 ## Fontes e conferência
 
 - [[wiki/diario/2026-09-09|Instrução do usuário e registro da sessão]]
-- [[wiki/estado/onde-estamos]]
+- [[wiki/historico/onde-estamos]]
 
 ---
 [[INICIO|Início]] · [[wiki/meta/fontes|Fontes e limites da documentação]]

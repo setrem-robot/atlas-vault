@@ -54,6 +54,8 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 
 **Vault:** links quebrados corrigidos, `ferramentas/verificar_vault.py` criado, notas que orientam trabalho conferidas com o código da `main` de hoje.
 
+**Notas arquivadas** em `wiki/historico`, com aval do Atlas: `onde-estamos`, `backlog` e `servidor-150`. O que ainda valia foi para [[wiki/estado/atual]], [[wiki/planejamento/plano-do-projeto]] e [[wiki/configuracao/operacao-nuvem]].
+
 **Só o robô comprova:** GPIO e parada física, BLE com dois celulares, áudio real, systemd no Pi e tempo de boot sem rede.
 
 **Próximo passo:** aprovação do código, homologação em software e só então publicação. Andamento em [[wiki/planejamento/prioridades]].
@@ -384,7 +386,7 @@ subsistemas). Ver [[wiki/modulos/roboteye]].
 
 **App:** o código de busca já estava correto (GET com base+caminho, token, timeout, trata 401/429/503). Nenhuma mudança de código — só configurar URL (`https://atlas.kerlonr.com.br/api`) + token nos ajustes.
 
-**Pendência que depende do usuário:** colar URL + `API_TOKEN` nos ajustes do app. Detalhe em [[wiki/configuracao/servidor-150]].
+**Pendência que depende do usuário:** colar URL + `API_TOKEN` nos ajustes do app. Detalhe em [[wiki/historico/servidor-150]].
 
 **Não mexido:** PR #13 do dependabot (bump do psycopg) no orquestrador — anterior a este trabalho, e um bump de dependência na pilha recém-subida não é decisão minha de mesclar sem ordem.
 

@@ -70,6 +70,9 @@ Fonte: relatório do corpo, 26/12.
 
 ## Outras pendências
 
+- **Bateria:** contrato, banco e telas existem; não há sensor que publique.
+- **Rota segura:** o app desenha e envia; ninguém no robô a segue.
+- **Mecânica:** estado físico, medidas e alimentação a confirmar. Ver [[wiki/hardware/especificacoes]].
 - **Pi:** quando ligar e o dono pedir, instalar a telemetria de escuta e IA.
 - **Site ciano:** copiar `site/` para o servidor.
 - **PRs do Dependabot:** app #20 a #24 e orquestrador #27 e #29 a #32 seguem abertos. Nenhum tem teste automático, e mesclar no app publica nos celulares.

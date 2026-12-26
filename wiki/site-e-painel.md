@@ -10,7 +10,7 @@ tags:
 
 # Site e painel da Atlas
 
-[[wiki/index|Mapa da documentação]] · [[wiki/configuracao/servidor-150|Servidor]]
+[[wiki/index|Mapa da documentação]] · [[wiki/configuracao/operacao-nuvem|Operação da nuvem]]
 
 > [!info] Conferido no código em 26/12/2026 (orquestrador `f9f9874`)
 > A versão no ar foi vista pela última vez em 05/12 e ainda tinha o tema verde; o ciano está no repositório. Mais correções de cor estão em branch, sem aprovação. A VM não foi acessada.

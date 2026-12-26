@@ -16,14 +16,14 @@ O `main.tex` do relatório atual registra **Enzo Allebrand, Fernando Bastian, Ke
 
 | Frente | Responsável | Próxima definição |
 |---|---|---|
-| Integração no Pi, broker e controle | A definir pela equipe | AT-01 a AT-04 |
-| IA, voz e escuta | A definir pela equipe | AT-05 e AT-06 |
-| GPS, banco e informações | A definir pela equipe | AT-07 a AT-10 |
-| Relatório, estatística e evidências | A definir pela equipe | AT-12 e AT-13 |
+| Integração no Pi, broker e controle | A definir pela equipe | PL-00 a PL-02 |
+| IA, voz e escuta | A definir pela equipe | PL-03 |
+| GPS, banco e informações | A definir pela equipe | PL-02, PL-04 e PL-08 |
+| Relatório, estatística e evidências | A definir pela equipe | PL-10 |
 
 Não há prazo final confirmado pelo usuário. O LaTeX planeja setembro–dezembro de 2026 e apresentação em dezembro. Comentários internos citam datas acadêmicas, mas o calendário precisa ser confirmado antes de assumir compromissos.
 
-Os códigos `AT-*` desta tabela são do [[wiki/planejamento/backlog|backlog antigo]], não das [[wiki/planejamento/prioridades|Prioridades]].
+Os códigos `PL-*` são as entregas do [[wiki/planejamento/plano-do-projeto|Plano do projeto]]. Trocados em 26/12/2026; antes a tabela usava os do [[wiki/historico/backlog|backlog arquivado]].
 
 ## Entregas previstas no documento acadêmico
 
@@ -39,7 +39,7 @@ O vault serve de base para reunir evidências. Fotos, formulários, posts ou res
 - Qual é o módulo GPS disponível, a alimentação atual e o material CAD?
 - A análise de bateria exige adicionar um sensor neste semestre?
 
-Registrar respostas no [[wiki/diario/2026-09-09|diário]] ou em uma nova nota diária e atualizar o backlog.
+Registrar respostas no [[wiki/diario/2026-09-09|diário]] ou em uma nova nota diária e atualizar o plano.
 
 ## Fontes e conferência
 

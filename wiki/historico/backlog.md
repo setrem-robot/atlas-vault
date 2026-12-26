@@ -10,6 +10,9 @@ tags:
 
 # Backlog — transformar melhoria geral em entregas
 
+> [!warning] Arquivada em 26/12/2026
+> Trabalho novo sai do [[wiki/planejamento/plano-do-projeto|Plano]] e das [[wiki/planejamento/prioridades|Prioridades]]. O texto abaixo é histórico.
+
 > [!important] Planejamento consolidado
 > Para trabalho novo, usar [[wiki/planejamento/plano-do-projeto|Plano do projeto]], com entregas `PL-*`. Os códigos `AT-*` abaixo são legados desta lista e **não correspondem** aos achados técnicos homônimos. As descrições ficam preservadas como referência; os IDs canônicos de defeitos estão em [[wiki/planejamento/prioridades]].
 

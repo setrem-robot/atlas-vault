@@ -36,7 +36,6 @@ tags:
 |---|---|
 | [[wiki/estado/atual\|Estado atual]] | O que funciona hoje, conferido no robô |
 | [[wiki/estado/divergencias\|Divergências]] | O que ainda não bate e precisa de confirmação |
-| [[wiki/estado/onde-estamos\|Onde estamos]] | Retrato de 09/09, mantido como histórico |
 | [[wiki/estado/git-local-e-remoto\|Git]] | Publicado, local e instalado — e por que diferem |
 | [[wiki/meta/verificacao\|Verificação pendente]] | O que foi afirmado sem ter sido conferido |
 
@@ -47,7 +46,6 @@ tags:
 | [[wiki/planejamento/plano-do-projeto\|Plano do projeto]] | Ordem das entregas, dependências, estudo e aceite da demonstração |
 | [[wiki/planejamento/site-e-acesso\|Site, painel e acesso]] | Visual, conteúdo, dados públicos e área com login |
 | [[wiki/planejamento/prioridades\|Prioridades]] | A fila, com IDs estáveis: AT (setembro) e CO, APP, C, IA, NUV (26/12) |
-| [[wiki/planejamento/backlog\|Backlog]] | Lista antiga de setembro; os `AT-*` dela **não** são os das Prioridades |
 | [[wiki/planejamento/onde-queremos-ir\|Onde queremos ir]] | O destino, sem confundir com o presente |
 | [[wiki/planejamento/validacao\|Validação]] | Como provar um avanço, protocolo a protocolo |
 | [[wiki/planejamento/equipe-e-entregas\|Equipe e entregas]] | Quem faz o quê, e os prazos acadêmicos |
@@ -66,7 +64,7 @@ tags:
 | Nota | O que responde |
 |---|---|
 | [[wiki/configuracao/setup-completo\|Operação]] | Por onde começar |
-| [[wiki/configuracao/servidor-150\|Servidor .150]] | A pilha da nuvem em Docker; roda no LARCC desde 02/10 |
+| [[wiki/configuracao/operacao-nuvem\|Operação da nuvem]] | As peças, os comandos e os cuidados |
 | [[wiki/configuracao/diagnostico\|Diagnóstico]] | Descobrir em que etapa falhou |
 | [[wiki/configuracao/ambiente-local\|Ambiente local]] | Testar sem o robô |
 
@@ -80,6 +78,9 @@ tags:
 | [[wiki/historico/evolucao\|Antes, agora e depois]] | Comparação por área |
 | [[wiki/historico/relatorio-atual\|Relatório acadêmico]] | O trabalho deste semestre |
 | [[wiki/diario/2026-09-09\|Diário]] | Notas do dia |
+| [[wiki/historico/onde-estamos\|Onde estávamos em 09/09]] | Arquivada: quadro por subsistema em setembro |
+| [[wiki/historico/backlog\|Backlog de setembro]] | Arquivada: os `AT-*` dela **não** são os das Prioridades |
+| [[wiki/historico/servidor-150\|Servidor anterior]] | Arquivada: a nuvem antes de 02/10 |
 
 **Os três relatórios anteriores, um a um:**
 [[wiki/historico/estrutura-anterior|Estrutura]] ·

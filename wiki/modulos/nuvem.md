@@ -35,6 +35,8 @@ O ingestor reconecta ao banco e tenta gravar um registro até duas vezes. Se amb
 
 `roboFalso.py` publica ao vivo pelo broker; `publicarHistorico.py` publica uma janela do passado; `semearDemonstracao.py` grava direto no banco; `telemetriaFalsa.py` gera os valores. Tudo leva `"demo": true`, mas o site ainda não mostra essa marca no trajeto e no resumo (NUV-04, corrigido em branch). Esses recursos permitem testar telas e integração, mas não demonstram GPS montado, bateria sensoriada ou motor em movimento.
 
+Como ligar e conferir: [[wiki/configuracao/operacao-nuvem]].
+
 ## Próximas melhorias
 
 Medir atraso, perdas/duplicatas, reconexão, origem real/simulada e crescimento do banco. Definir retenção e backup/restauração (não há nenhum no repositório) e tornar as telas explícitas quando os dados estiverem atrasados. [[wiki/api/contratos]] e [[wiki/planejamento/prioridades#Nuvem e site (NUV)|Prioridades da nuvem]].

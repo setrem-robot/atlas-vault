@@ -14,7 +14,7 @@ tags: [atlas, planejamento]
 
 **Próxima entrega confirmada pelo usuário: demonstração completa de um robô funcionando.** O site deve explicar melhor o projeto e o painel deve oferecer informações gerais sem login e informações completas com acesso autorizado.
 
-Este é o plano central de evolução, não um diário. `PL-*` identifica entregas; `AT-*` mantém exclusivamente os achados da revisão técnica. Os antigos códigos do backlog não correspondem aos achados e não devem ser usados para atribuir trabalho novo. Nenhuma implementação é concluída por aparecer neste plano.
+Este é o plano central de evolução, não um diário. `PL-*` identifica entregas; `AT-*` mantém exclusivamente os achados da revisão técnica. Os códigos do backlog arquivado não correspondem aos achados e não devem ser usados para atribuir trabalho novo. Nenhuma implementação é concluída por aparecer neste plano.
 
 ## Situação em 26/12/2026
 
@@ -28,6 +28,7 @@ Este é o plano central de evolução, não um diário. `PL-*` identifica entreg
 | PL-05 | Não começou | As quatro acima |
 | PL-06 | No ar | Tema ciano não publicado |
 | PL-07 a PL-09 | Não começaram | — |
+| PL-10 | A confirmar com a equipe | Dados reais e o que o curso ainda pede |
 
 Nenhuma correção foi aprovada, homologada ou publicada. Achados e commits em [[wiki/planejamento/prioridades]].
 
@@ -96,6 +97,17 @@ Os ramos independentes podem avançar na equipe conforme disponibilidade; não e
 | **PL-07 · Depois da base — acesso completo** | Convidados, login, permissões na API, sessão/revogação; filtros e histórico; gráficos com unidades, origem e idade; auditoria mínima | PL-04 e PL-06; AT-09 | Público recebe só campos permitidos; usuário revogado perde acesso; chamadas diretas e cache não vazam dados; app continua funcionando |
 | **PL-08 · Após demonstração — operação** | Backup externo restaurável, migrações, rollback código+dependências, métricas e alertas; CI entre repos; políticas de segredos, atualização e retenção | PL-05; AT-07/09/10/13/15/16 | Restauração em ambiente separado; instalação reproduzível; ensaio prolongado e falhas recuperáveis; responsável e procedimento definidos |
 | **PL-09 · Quando houver demanda — escala** | `robot_id` ponta a ponta e autorização por robô; ACL MQTT; índices, retenção, limite de pontos e carga; custo de IA e recursos por robô | PL-08; AT-06/11/16 | Dois simuladores isolados e teste de carga com objetivos registrados; aumentar infraestrutura só após identificar gargalo |
+
+## O que veio do backlog de setembro
+
+O [[wiki/historico/backlog|backlog]] foi arquivado em 26/12/2026. A maior parte já estava nas entregas acima. O que faltava:
+
+| Item | Onde fica agora |
+|---|---|
+| Ficha do hardware, com fotos, alimentação e versões instaladas | PL-00 |
+| Dados reais para a estatística, sem misturar demonstração, e relatório atualizado sem ESP32 | **PL-10**, entrega acadêmica |
+| A conversa consultar o estado do robô e atender pedidos de fala do app | Ideia, depois de PL-05 |
+| Seguir a rota sozinho, sensor de bateria, rodas para piso de tijolo | Ideias; não são obrigatórias |
 
 ## O que estudar para aplicar
 

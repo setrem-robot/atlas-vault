@@ -14,7 +14,7 @@ Data: {{date}} · Participantes: a preencher
 
 ## Objetivo do dia
 
-A preencher. Relacionar tarefa do [[wiki/planejamento/backlog]].
+A preencher. Relacionar tarefa do [[wiki/planejamento/prioridades]] ou do [[wiki/planejamento/plano-do-projeto]].
 
 ## O que aconteceu
 

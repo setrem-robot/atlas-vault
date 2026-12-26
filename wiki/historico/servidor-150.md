@@ -12,6 +12,9 @@ tags:
 
 # Servidor .150 — a nuvem, centralizada
 
+> [!warning] Arquivada em 26/12/2026
+> Este servidor deixou de hospedar a nuvem em 02/10/2026. Usar [[wiki/configuracao/operacao-nuvem|Operação da nuvem]]. O texto abaixo é histórico.
+
 > [!warning] Migrado para o LARCC em 02/10/2026
 > A pilha inteira (banco, API, site, túnel) agora roda na **VM do LARCC**, em
 > `/root/docker-stacks/atlas` (acesso por Tailscale `100.118.95.115`). No `.150`

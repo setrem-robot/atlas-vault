@@ -10,7 +10,7 @@ tags:
 
 # Prioridades
 
-**Entregas e dependências:** [[wiki/planejamento/plano-do-projeto|Plano do projeto]]. Nesta nota, `AT-*` identifica exclusivamente os achados da revisão técnica de setembro; não usar a numeração homônima do backlog legado.
+**Entregas e dependências:** [[wiki/planejamento/plano-do-projeto|Plano do projeto]]. Nesta nota, `AT-*` identifica exclusivamente os achados da revisão técnica de setembro; não confundir com a numeração do [[wiki/historico/backlog|backlog arquivado]].
 
 Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/revisoes/2026-09-09-revisao-tecnica|Evidências e critérios de aceite dos AT]]
 

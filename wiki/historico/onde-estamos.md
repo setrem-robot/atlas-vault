@@ -10,8 +10,8 @@ tags:
 
 # Onde estamos — estado atual do projeto
 
-> [!info] Retrato de 09/09/2026
-> Mantido como histórico. O estado de hoje está em [[wiki/estado/atual|Estado atual]].
+> [!warning] Arquivada em 26/12/2026
+> O estado de hoje está em [[wiki/estado/atual|Estado atual]]. O texto abaixo é histórico.
 
 ## Leitura correta do estado
 
@@ -45,7 +45,7 @@ Há histórico local adicional, detalhado em [[wiki/estado/git-local-e-remoto]].
 
 ## Prioridade prática
 
-Consolidar o caminho app → BLE no Pi → broker único → motores, em paralelo à melhoria da IA. Instalar o GPS e comprovar sua chegada ao banco e às telas. Registrar o que é real, simulado, atrasado ou ainda não medido. Ver [[wiki/planejamento/backlog]].
+Consolidar o caminho app → BLE no Pi → broker único → motores, em paralelo à melhoria da IA. Instalar o GPS e comprovar sua chegada ao banco e às telas. Registrar o que é real, simulado, atrasado ou ainda não medido. Ver [[wiki/historico/backlog]].
 
 ## Fontes e conferência
 
