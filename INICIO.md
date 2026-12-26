@@ -3,7 +3,7 @@ cssclasses: [atlas-home]
 title: "Atlas — conhecimento do projeto"
 projeto: Atlas
 tipo: painel
-atualizado: 2026-11-22
+atualizado: 2026-12-26
 status: referencia
 tags:
   - atlas
@@ -34,7 +34,7 @@ Uma ordem de leitura que sai do zero e chega ao ponto de conseguir opinar:
 |---|---|---|
 | 1 | [[wiki/meta/glossario\|Glossário]] | Vinte termos que aparecem em tudo. Sem eles o resto trava. |
 | 2 | [[wiki/arquitetura/visao-geral\|Arquitetura]] | Quem faz o quê, e onde cada programa roda. |
-| 3 | [[wiki/estado/atual\|Estado atual]] | O que funciona hoje, conferido no robô. |
+| 3 | [[wiki/estado/atual\|Estado atual]] | O que funciona hoje, com a data da última conferência. |
 | 4 | [[wiki/historico/relatorios-semestre\|De onde viemos]] | O que o semestre anterior entregou e o que deixou aberto. |
 | 5 | [[wiki/planejamento/prioridades\|Prioridades]] | O que está na fila, com IDs estáveis. |
 
@@ -78,11 +78,17 @@ flowchart LR
 > Os serviços do `orquestrador` **não estão instalados no Pi**. O comando sai do
 > celular, atravessa o BLE, chega ao barramento — e morre ali, porque não há
 > quem consuma. **O robô conversa e manda telemetria, mas não anda.**
-> Detalhe em [[wiki/estado/atual#O que está no ar hoje\|Estado atual]].
+> Detalhe em [[wiki/estado/atual#O que está no ar hoje|Estado atual]].
 
 ---
 
 ## Onde estamos hoje
+
+> [!warning] Auditoria e correções de 26/12
+> Quatro frentes (app, corpo, nuvem, voz e rosto) foram auditadas: 99 achados novos.
+> A equipe está corrigindo em branches locais. **Nada foi aprovado, homologado,
+> publicado nem testado no robô ainda.** O corpo não liga com o código atual da
+> `main` (CO-01). Lista em [[wiki/planejamento/prioridades|Prioridades]].
 
 > [!success] Funcionando e conferido no robô (10/09)
 > Face, voz e conversa de pé · escuta reconhecendo **durante** a fala · voz
@@ -96,10 +102,10 @@ flowchart LR
 > fala · Pi enxuto (disco 43%). Ver [[wiki/estado/atual|Estado atual]].
 
 > [!danger] Aberto, em ordem de impacto
-> 1. **Serviços do orquestrador não instalados** — é o que impede o robô de andar.
+> 1. **Serviços do orquestrador não instalados** — é o que impede o robô de andar. Antes de instalar, corrigir CO-01 a CO-05.
 > 2. **O modelo errava fatos** — mitigado em 22/11 pelo modelo treinado (64/72); os erros restantes estão na prova. Ver [[wiki/estado/divergencias]].
 > 3. **Palavra de despertar** — o Vosk pequeno ouvia "classe" no lugar de "Atlas"; o `vosk-pt-atlas` (22/11) foi refeito para entender a Atlas. Precisão com voz humana no campus ainda não ensaiada.
-> 4. **16 achados da revisão técnica** (AT-01 a AT-16), nenhum corrigido.
+> 4. **16 achados da revisão técnica** (AT-01 a AT-16) e 99 da auditoria de 26/12: só o AT-02 tem correção na `main`, e ainda sem aceite completo.
 
 ---
 

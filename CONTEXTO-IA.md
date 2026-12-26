@@ -1,6 +1,6 @@
 ---
 projeto: Atlas
-atualizado: 2026-09-09
+atualizado: 2026-12-26
 status: referencia
 ---
 
@@ -11,19 +11,19 @@ status: referencia
 
 ## Objetivo atual
 
-Melhorar confiabilidade, organização e escalabilidade da Atlas, mantendo documentação clara para continuidade entre ferramentas e agentes. A revisão técnica foi produzida; suas correções permanecem pendentes de implementação e validação. A organização documental não implementou os achados.
+Melhorar confiabilidade, organização e escalabilidade da Atlas, mantendo documentação clara para continuidade entre ferramentas e agentes. A revisão técnica de setembro e a auditoria de 26/12 estão resumidas em [[wiki/planejamento/prioridades|Prioridades]]. As correções começaram em 26/12, em branches locais `equipe/*`; nada foi aprovado, homologado nem publicado até aquela data.
 
 ## Ordem de leitura
 
 1. [[wiki/estado/atual|Estado atual]] — versão revisada, conhecimento e limites.
-2. [[wiki/planejamento/prioridades|Prioridades]] — IDs estáveis e próximos trabalhos.
+2. [[wiki/planejamento/prioridades|Prioridades]] — IDs estáveis (AT, CO, APP, C, NUV) e próximos trabalhos.
 3. [[wiki/revisoes/2026-09-09-revisao-tecnica|Revisão técnica]] — evidências e aceite.
 4. [[wiki/arquitetura/visao-geral|Arquitetura]] e [[wiki/arquitetura/mapa-comunicacao|fronteiras]].
 5. `AGENTS.md`, `CLAUDE.md` e documentação do repositório afetado. No RobotEye, ler também `.claude/agents/roboteye-keeper.md` para alterações de código.
 
 ## Workspace
 
-`D:\SetremRobot` contém somente `app/`, `orquestrador/`, `RobotEye/` e `AtlasVault/`. Código no repositório correspondente; documentação transversal e referências no vault. Não criar relatórios soltos na raiz.
+`~/SetremRobot` (WSL do KerlonPC) contém `app/`, `orquestrador/`, `RobotEye/` e `AtlasVault/`. Código no repositório correspondente; documentação transversal e referências no vault. Não criar relatórios soltos na raiz.
 
 ## Regras de evidência
 
@@ -49,4 +49,4 @@ Arquivos `AGENTS.md` e referências em `CLAUDE.md` nos três repositórios apont
 
 ## Escopo desta etapa
 
-Revisar, documentar e organizar arquivos. Não afirmar que bugs foram corrigidos, que uma implantação ocorreu ou que documentos foram publicados. A próxima tarefa deve seguir o pedido concreto do usuário.
+Em 26/12 a etapa é corrigir, validar e homologar. Cada correção passa por: branch, aprovação, homologação em software, publicação e validação no robô. Não afirmar que bugs foram corrigidos, que uma implantação ocorreu ou que documentos foram publicados. A próxima tarefa deve seguir o pedido concreto do usuário.

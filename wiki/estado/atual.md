@@ -2,7 +2,7 @@
 title: "Estado atual — o que funciona hoje"
 tipo: estado
 estado_documental: revisado
-atualizado: 2026-12-05
+atualizado: 2026-12-26
 tags:
   - atlas
   - estado
@@ -10,92 +10,75 @@ tags:
 
 # Estado atual
 
-Atualizado: **2026-12-05** · [[INICIO|Início]] · [[wiki/planejamento/prioridades|Próximas tarefas]]
+Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/planejamento/prioridades|Próximas tarefas]]
 
-> [!todo] Ponto de partida (05/12, dia da apresentação)
-> Tudo está na `main` (RobotEye `main` = `producao` `78c8b96`; app `0b418e3` com patch OTA 2; orquestrador `f9f9874`). Material da apresentação em `N:\Projetos\SetremRobot\apresentacao` (NAS, espelhado em `D:\Projetos` pelo Syncthing): `ROTEIRO-15MIN.md` e `RESUMO-PARA-AMANHA.md`. Pendências, por ordem:
-> 1. **Pi desligado**: instalar a telemetria de escuta/IA (`git pull --ff-only` + reiniciar o `roboteye`) quando ligar.
-> 2. **Senha do broker da VM** fora deste PC: o `orquestrador/cloud/.env` local tem `MQTT_USERNAME`/`MQTT_PASSWORD` vazios (`Not authorized`), e a chave SSH do PC não entra como `atlas@100.118.95.115`. Com ela, `cloud/scripts/publicarHistorico.py` publica dados `demo` de um período passado.
-> 3. **Site no ar ainda verde**: o tema ciano está no repositório; falta copiar `site/` para o servidor (sem acesso daqui).
-> 4. PRs do Dependabot (app #20–24, orquestrador #27, #29–32) adiados para depois da apresentação.
-> Detalhes: [[wiki/historico/registro-de-trabalho#2026-12-05 — Véspera da apresentação: gráficos de evolução e dados do passado|registro de 05/12]].
+> [!summary] Em uma frase
+> O robô conversa e, ligado, manda a saúde do Pi para a nuvem. **Ainda não anda.** Em 26/12 a equipe auditou o código e começou a corrigir em branches locais: **nada disso foi aprovado, homologado nem publicado.**
 
-> [!info] Telemetria da conversa e app 1.3.0 (04/12, noite)
-> - **Escuta e IA viram telemetria.** A cara publica `robo/telemetria/escuta` (aceita, palavras, ms, modelo) e `robo/telemetria/ia` (modelo, origem, tempo até falar, tempo total). Só números, **nunca o texto falado**. Ingestor e API já aceitavam qualquer tipo. Código em `producao` ([atlas_ai_v2 #43](https://github.com/setrem-robot/atlas_ai_v2/pull/43)), **ainda não instalado no Pi**: o robô estava desligado (fora do Tailscale desde ~22/11). Instalar: `git pull --ff-only` no Pi e reiniciar o `roboteye`.
-> - **App 1.3.0+18** ([release](https://github.com/setrem-robot/aplicativo/releases/tag/v1.3.0%2B18)): cartões Escuta e IA no "Agora", três gráficos novos no Histórico, resumo nos Eventos. Tudo em ciano (o verde de estado saiu na 1.2.10). Correção do eixo do gráfico vai por patch OTA.
-> - **Ícone** com os olhos ciano em tudo: app, web, desktop, organização no GitHub, site.
-> - Mapa do vault corrigido: a telemetria sobe pela bridge a partir do serviço `telemetria`, não pelo `orquestrador` (que segue não instalado). Ver [[wiki/historico/registro-de-trabalho#2026-12-04 (noite) — Telemetria da conversa, app 1.3.0 e mapa corrigido|registro de 04/12]].
+## O que está no ar hoje
 
-> [!success] IA do robô fechada (22/11, noite)
-> O LLM do Pi é o **`atlas-qwen-r2`**, definitivo do ciclo: Qwen2.5-1.5B-Instruct
-> ajustado por LoRA no PC, q4_K_M no Ollama do Pi 5, **só local** (sem IA de rede
-> configurada). Prova de 72 perguntas: **64/72**; r3 empatou (64) e r4 caiu (62),
-> então o **treino foi encerrado** por platô. O que o modelo erra agora é tratado
-> no código: contas (`core/contas.py`), xingamento (`core/braveza.py`) e laço de
-> repetição (`core/text.py`). **Bateria de 56 conversas** (`scripts/treino/bateria.py`):
-> 46 → **48/56**; contexto por pronome 11/12. Pi enxuto: só o `atlas-qwen-r2` no
-> Ollama, disco de 76% → 43%. Escuta `vosk-pt-atlas` (79% de frases certas). Ver
-> [[wiki/historico/registro-de-trabalho#2026-11-22 (noite) — Fim do treino, respostas sem modelo e Pi enxuto|registro de 22/11 (noite)]].
+"No ar" é o que foi visto funcionando, com a data da última conferência. Em 26/12 ninguém acessou o Pi, a VM nem o broker.
 
-> [!summary] Onde estamos
-> Revisão de arquitetura, caminhos críticos e testes concluída (09/09–11/09). Em **20–21/09**, corrigidos no robô a **voz** (que não saía) e a **ponte BLE** (em crash-loop) — os dois eram regressões da conversão camelCase em nomes de bibliotecas; implantados e verificados no Pi. Adicionado o **switch IA local/nuvem** no app (RobotEye + app + contrato). App teve **release nova `1.2.4+11`** porque o patch OTA estava quebrado desde 16/09. Detalhes em [[wiki/historico/registro-de-trabalho#2026-09-21 — Conserto da voz e da ponte BLE, switch IA local/nuvem no app|Registro de 21/09]].
+| Peça | Situação | Conferido em | Fonte |
+|---|---|---|---|
+| Pi 5 | Desligado na última verificação (fora do Tailscale desde ~22/11) | 04/12 | [[wiki/historico/registro-de-trabalho#2026-12-04 (noite) — Telemetria da conversa, app 1.3.0 e mapa corrigido\|registro de 04/12]] |
+| Face, voz, conversa e ponte BLE | Instaladas; a versão com telemetria de escuta e IA **não** está no Pi | 22/11 | [[wiki/historico/registro-de-trabalho#2026-11-22 (noite) — Fim do treino, respostas sem modelo e Pi enxuto\|registro de 22/11]] |
+| IA | `atlas-qwen-r2`, só local: 64/72 na prova, 48/56 na bateria de conversas | 22/11 | mesmo registro |
+| Escuta | `vosk-pt-atlas`: 79% de frases certas no Pi, com áudio de teste. Voz humana no campus **não validada** | 22/11 | [[wiki/modulos/roboteye]] |
+| Serviço `telemetria` (saúde do Pi) | Instalado; publica a cada 30 s quando o Pi está ligado | 02/10 | [[wiki/historico/registro-de-trabalho\|registro de 02/10]] |
+| Roteador, motores, GPS e Wi-Fi | **Não instalados.** Por isso o robô não anda | 12/09 | `orquestrador/MAPA-COMUNICACAO.md` §0 |
+| Nuvem (broker, banco, API, site) | Na VM do LARCC desde 02/10 | 02/10 | [[wiki/modulos/nuvem]] |
+| Site | No ar com o tema verde antigo; o ciano está no repositório e não foi publicado | 05/12 | [[wiki/historico/registro-de-trabalho#2026-12-05 — Véspera da apresentação: gráficos de evolução e dados do passado\|registro de 05/12]] |
+| App | 1.3.0+18 com patch OTA 2 | 05/12 | mesmo registro |
 
-> [!tip] Pronto para a banca (16/10) — histórico; o modelo `gemma3:1b` saiu do Pi em 22/11
-> A Atlas está configurada para demonstração por **chat de texto** na página web
-> (`:8080`, caixa "Conversar"): digita-se e ela **responde falando**, com
-> conhecimento sobre a SETREM. Tudo **local e confiável**: modelo `gemma3:1b` no
-> Pi, persona directiva `atlasdemo`, voz local `dii` (a `francisca`/edge está com
-> 403 da Microsoft), microfone desligado. Aquecer ~1 min antes (fria ~40 s, quente
-> ~6–8 s). A "IA nuvem" depende de um Ollama na rede (hoje off) — fica nos slides.
-> Detalhes em [[wiki/historico/registro-de-trabalho#2026-10-16 — Preparação do robô para a banca (Interdisciplinar IV)|registro de 16/10]] e [[wiki/modulos/roboteye]].
+## Versões do código
 
-> [!check] Corrigido e no ar em 20–21/09 (verificado por SSH)
-> - **Voz volta a falar.** `miniaudio.decode`/`PiperVoice.load` e atributos do chunk do Piper tinham nomes camelCase; edge (francisca) e Piper falhavam juntos → robô mudo. `falando: Oi oi, acordei!` sem erro após o conserto.
-> - **Ponte BLE conecta.** `mqtt.Client(client_id=…)` restaurado (era `clientId`); `roboteye-ble.service` deixou o crash-loop e publica em `robo/comando/entrada`.
-> - **Vosk sempre esteve certo** — a confusão era ouvido (Vosk) × voz (Piper).
-> - **Switch IA local/nuvem** funcionando ponta a ponta (app → BLE → broker → face troca o LLM). Ver [[wiki/modulos/roboteye]] e [[wiki/modulos/aplicativo]].
-
-## Base da revisão
-
-| Componente | Commit revisado | Observação |
+| Repositório | `main` em 26/12 | Observação |
 |---|---|---|
-| IA | `e1b26d78f1f9b5ccb1f33c122203d791fa20ad44` | Cópia publicada separada; não atualizou RobotEye local |
-| Orquestrador | `98ee681498e05426ff47041ae7f8e7ec97d0ffaf` | Local conferido com GitHub na revisão |
-| App | `44d500160ecf13d7d1db2a4fe0c54052d352c0aa` | Local conferido com GitHub na revisão |
+| app | `0b418e3` | Publicada nos celulares por OTA |
+| orquestrador | `f9f9874` | **Os serviços do Pi não ligam com esta versão** (CO-01). Não atualizar a telemetria do Pi antes da correção |
+| RobotEye | `78c8b96` | `main` = `producao`; não instalada no Pi |
 
-RobotEye local estava em `43a6fe0`, branch `producao` na coleta existente. Conferir novamente antes de corrigir. [[wiki/estado/git-local-e-remoto|Como atualizar o retrato Git]].
+`main` e `producao` não provam o que está instalado. Ver [[wiki/estado/git-local-e-remoto]].
 
-## Conclusão
+## Auditoria e correções de 26/12
 
-Base modular favorável; confiabilidade e isolamento de múltiplos robôs precisam evoluir. Principais bloqueios: corrida movimento/STOP, conninfo inválido, I/O bloqueante, validade de comandos e garantia de entrega de telemetria.
+Cinco frentes: app, corpo, nuvem, IA e voz/rosto. Quatro entregaram relatório até as 16:52; o da IA ainda não existia.
 
-## Evidências
-
-- Orquestrador/API: 135 testes e 14 subtestes passaram.
-- App: 32 testes passaram.
-- IA: 781 testes na suíte; um teste de FPS falhou e passou isoladamente.
-- Reproduções confirmaram corrida de STOP, erro de conninfo, bloqueio do event loop, fila offline MQTT, senha fictícia em logs e comparação incompatível de datas.
-
-[[wiki/revisoes/2026-09-09-revisao-tecnica|Detalhes e limites]]. Esses testes não comprovam segurança física ou capacidade máxima.
-
-## Implantado e conferido no robô em 09/09
-
-Conferido por SSH, depois da revisão acima:
-
-| | |
+| Etapa | Situação em 26/12, 16:52 |
 |---|---|
-| RobotEye no Pi | `producao` `43a6fe0`, serviço `active` |
-| Escuta | Vosk, microfone abrindo, vigia de captura sem disparar |
-| CPU do serviço | 37,6 % · temperatura 54,3 °C · `throttled=0x0` |
-| Serviços do `orquestrador` | 09/09: nenhum. **11/09: `telemetria` instalado e `active`** — publica a saúde do Pi; gps/motores/orquestrador seguem sem instalar (robô ainda sem andar) |
-| Telemetria na nuvem (11/09) | Bridge Mosquitto Pi → `.150` no ar; `tipo=sistema` chega ao banco e à API pública. Ver [[wiki/historico/registro-de-trabalho]] |
+| Auditado | app, corpo, nuvem e voz/rosto: 99 achados novos, além dos 16 da revisão de setembro |
+| Corrigido em branch | Parte da nuvem, da voz/rosto e do corpo, em `equipe/*`, só neste PC |
+| Aprovado pela validação de código | Nada |
+| Homologado em software | Nada |
+| Publicado | Nada |
+| Validado no robô | Nada |
 
-Detalhes e limites em [[wiki/revisoes/2026-09-09-escuta-vosk-hardware]]. Precisão da escuta com voz humana continua **não validada**.
+A lista, com IDs e commits, está em [[wiki/planejamento/prioridades]]. O registro está em [[wiki/historico/registro-de-trabalho#2026-12-26 — Auditoria das quatro frentes e primeiras correções em branch|26/12]].
 
-## Ainda não confirmado nesta revisão
+Testes que passaram na `main` durante a auditoria: RobotEye 1097; corpo 131; API 40. O app não teve teste executado. Esses números não provam que o corpo liga: nenhum teste criava o cliente MQTT, e foi assim que CO-01 passou.
 
-Versões implantadas na VM; serviços do `orquestrador` instalados; configuração efetiva de broker, TLS e firewall; motores/GPS físicos; teste de carga; backup/restauração.
+## O que falta para andar
 
-## Documentação local
+1. Corrigir e homologar CO-01, CO-02, CO-03, AT-01 e AT-04.
+2. Corrigir a instalação no Pi (CO-04 e CO-05).
+3. Instalar só `orquestrador` e `motores`.
+4. Conferir na bancada: tipo de motor, corrente do driver, terra comum e pinos.
+5. Ensaiar com as rodas no ar, em velocidade baixa. Protocolo em [[wiki/planejamento/validacao]].
 
-Na inspeção, o vault tinha `.git`, mas nenhum commit nem remoto. Arquivos locais não equivalem a backup remoto. Esta organização não publicou nem criou commits. Os três repositórios receberam apenas instruções de navegação documental.
+Fonte: relatório do corpo, 26/12.
+
+## Outras pendências
+
+- **Pi:** quando ligar e o dono pedir, instalar a telemetria de escuta e IA.
+- **Site ciano:** copiar `site/` para o servidor.
+- **PRs do Dependabot:** app #20 a #24 e orquestrador #27 e #29 a #32 seguem abertos. Nenhum tem teste automático, e mesclar no app publica nos celulares.
+- **GPS:** o módulo não emitia dados em 21/09; suspeita de falta de energia. Ver [[wiki/modulos/gps]].
+
+## Ainda não confirmado
+
+Versão implantada na VM; configuração em uso do broker, do TLS e do firewall; motores e GPS físicos; carga; backup e restauração do banco.
+
+## Antes disso
+
+O dia a dia até 05/12 está no [[wiki/historico/registro-de-trabalho|registro de trabalho]]. A base da revisão de setembro está em [[wiki/revisoes/2026-09-09-revisao-tecnica]], e as medidas do Pi de 09/09 em [[wiki/revisoes/2026-09-09-escuta-vosk-hardware]].
