@@ -2,7 +2,7 @@
 title: "Mapa da documentação"
 tipo: indice
 estado_documental: revisado
-atualizado: 2026-09-10
+atualizado: 2026-12-26
 tags:
   - atlas
   - indice
@@ -36,7 +36,7 @@ tags:
 |---|---|
 | [[wiki/estado/atual\|Estado atual]] | O que funciona hoje, conferido no robô |
 | [[wiki/estado/divergencias\|Divergências]] | O que ainda não bate e precisa de confirmação |
-| [[wiki/estado/onde-estamos\|Onde estamos]] | Leitura narrativa do momento do projeto |
+| [[wiki/estado/onde-estamos\|Onde estamos]] | Retrato de 09/09, mantido como histórico |
 | [[wiki/estado/git-local-e-remoto\|Git]] | Publicado, local e instalado — e por que diferem |
 | [[wiki/meta/verificacao\|Verificação pendente]] | O que foi afirmado sem ter sido conferido |
 
@@ -46,12 +46,12 @@ tags:
 |---|---|
 | [[wiki/planejamento/plano-do-projeto\|Plano do projeto]] | Ordem das entregas, dependências, estudo e aceite da demonstração |
 | [[wiki/planejamento/site-e-acesso\|Site, painel e acesso]] | Visual, conteúdo, dados públicos e área com login |
-| [[wiki/planejamento/prioridades\|Prioridades]] | A fila, com IDs estáveis (AT-01…AT-16) |
-| [[wiki/planejamento/backlog\|Backlog]] | Melhorias ainda sem prioridade |
+| [[wiki/planejamento/prioridades\|Prioridades]] | A fila, com IDs estáveis: AT (setembro) e CO, APP, C, NUV (26/12) |
+| [[wiki/planejamento/backlog\|Backlog]] | Lista antiga de setembro; os `AT-*` dela **não** são os das Prioridades |
 | [[wiki/planejamento/onde-queremos-ir\|Onde queremos ir]] | O destino, sem confundir com o presente |
 | [[wiki/planejamento/validacao\|Validação]] | Como provar um avanço, protocolo a protocolo |
 | [[wiki/planejamento/equipe-e-entregas\|Equipe e entregas]] | Quem faz o quê, e os prazos acadêmicos |
-| [[wiki/decisoes/registro\|Decisões]] | Por que o projeto é assim (DEC-01…DEC-11) |
+| [[wiki/decisoes/registro\|Decisões]] | Por que o projeto é assim (DEC-01…DEC-14) |
 
 ## Contratos e código
 
@@ -66,7 +66,7 @@ tags:
 | Nota | O que responde |
 |---|---|
 | [[wiki/configuracao/setup-completo\|Operação]] | Por onde começar |
-| [[wiki/configuracao/servidor-150\|Servidor .150]] | A nuvem centralizada em Docker: banco, API e túnel |
+| [[wiki/configuracao/servidor-150\|Servidor .150]] | A pilha da nuvem em Docker; roda no LARCC desde 02/10 |
 | [[wiki/configuracao/diagnostico\|Diagnóstico]] | Descobrir em que etapa falhou |
 | [[wiki/configuracao/ambiente-local\|Ambiente local]] | Testar sem o robô |
 

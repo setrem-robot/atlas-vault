@@ -2,7 +2,7 @@
 title: "Verificação pendente — o que foi afirmado sem ser conferido"
 tipo: meta
 estado_documental: em_uso
-atualizado: 2026-09-10
+atualizado: 2026-12-26
 tags:
   - atlas
   - meta
@@ -45,20 +45,23 @@ Três armadilhas específicas deste projeto:
 
 ## Aberto hoje
 
+Escuta, movimento, fatos e nuvem atualizados em 26/12/2026; a tabela de ambiente do robô é de setembro. Não há registro de ensaio no robô depois de 22/11.
+
 ### Escuta — o ensaio que decide [[wiki/decisoes/registro|DEC-08]]
 
 | | |
 |---|---|
 | **Validado** | Tempo. No Pi, o Vosk fecha a frase em 76–742 ms contra 1727–2293 ms do Whisper. Ver [[wiki/revisoes/2026-09-09-escuta-vosk-hardware]]. |
 | **Não validado** | **Precisão com voz humana.** O ensaio usou a voz sintética do próprio robô, e nela nenhum dos motores acertou a palavra de despertar. |
-| **Evidência real contrária** | Falando de verdade com o robô, o Vosk pequeno transcreveu "Atlas" como **"classe"** duas vezes seguidas. |
+| **Depois disso (22/11)** | Modelo `vosk-pt-atlas`: 79% de frases certas no Pi, com áudio de teste. Voz humana no campus segue sem ensaio. |
+| **Evidência real contrária (setembro, modelo antigo)** | Falando de verdade com o robô, o Vosk pequeno transcreveu "Atlas" como **"classe"** duas vezes seguidas. |
 | **Como fechar** | Protocolo [[wiki/planejamento/validacao\|T-IA-1]], com pessoas diferentes. |
 
 ### Movimento — nunca houve ensaio
 
 | | |
 |---|---|
-| **Reproduzido em software** | Cinemática, rampa e parada de emergência têm teste. |
+| **Reproduzido em software** | Cinemática, rampa e parada de emergência têm teste. Mas os serviços não ligam com a `main` (CO-01) e a parada pode falhar (CO-03): correções em branch, sem aprovação. |
 | **Não validado** | Nada girou uma roda a partir de um comando. Os serviços do `orquestrador` **não estão instalados no Pi**. |
 | **Herdado sem prova** | Os ensaios T2 a T6 do relatório de estrutura não foram executados — pelo mesmo motivo, no semestre anterior. |
 | **A conferir antes** | Corrente do TMC2209 contra o NEMA 23, e o teto de velocidade (~0,20 m/s hoje, contra 0,3 m/s que o próprio ensaio T5 exige). |
@@ -69,11 +72,11 @@ Três armadilhas específicas deste projeto:
 |---|---|
 | **Observado** | Disse que a Setrem fica na cidade de **"Balsy"**. A persona diz "Três de Maio" três vezes e nunca menciona Balsy. Em outra rodada inventou "Em 1922, a Setrem tinha 1.500 estudantes". |
 | **Causa provável** | `gemma3:1b` confabulando — um bilhão de parâmetros é pouco para ancorar fatos. |
-| **Não investigado** | Se um modelo maior ou uma persona mais curta e direta corrige. |
+| **O que mudou** | Trocado pelo `atlas-qwen-r2` em 22/11: 64/72 na prova. Ainda erra números (6/10 na bateria). |
 
 ### Nuvem e telemetria
 
-Nada da infraestrutura de nuvem foi conferido nesta etapa: versão implantada na
+A nuvem foi vista no ar em 02/10, na VM do LARCC. Continuam sem conferência: versão implantada na
 VM, configuração de broker remoto, TLS, firewall, retenção do banco,
 backup e restauração.
 

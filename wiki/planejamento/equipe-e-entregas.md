@@ -23,6 +23,8 @@ O `main.tex` do relatório atual registra **Enzo Allebrand, Fernando Bastian, Ke
 
 Não há prazo final confirmado pelo usuário. O LaTeX planeja setembro–dezembro de 2026 e apresentação em dezembro. Comentários internos citam datas acadêmicas, mas o calendário precisa ser confirmado antes de assumir compromissos.
 
+Os códigos `AT-*` desta tabela são do [[wiki/planejamento/backlog|backlog antigo]], não das [[wiki/planejamento/prioridades|Prioridades]].
+
 ## Entregas previstas no documento acadêmico
 
 POO: organização em classes/padrões e diagrama; Banco de Dados: modelagem, esquema e consultas; Estatística: análise de dados reais; Gerenciamento de Projetos: escopo, cronograma, responsabilidades e entregas; Extensão: evidências de contato/divulgação previstas no roteiro citado.

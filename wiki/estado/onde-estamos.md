@@ -10,6 +10,9 @@ tags:
 
 # Onde estamos — estado atual do projeto
 
+> [!info] Retrato de 09/09/2026
+> Mantido como histórico. O estado de hoje está em [[wiki/estado/atual|Estado atual]].
+
 ## Leitura correta do estado
 
 **Implementado** significa encontrado no código. **Relatado** significa descrito por uma fonte, sem repetição do teste nesta sessão. **Pendente** significa lacuna documentada ou confirmação necessária. Um recurso pode estar implementado e ainda pendente de validação física.

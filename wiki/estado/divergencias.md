@@ -2,7 +2,7 @@
 title: "Divergências — o que ainda precisa de confirmação"
 tipo: estado
 estado_documental: revisado
-atualizado: 2026-09-09
+atualizado: 2026-12-26
 tags:
   - atlas
   - estado
@@ -26,6 +26,28 @@ As divergências ficam visíveis para evitar transformar fontes antigas em fatos
 | D10 | Retenção e perda de dados? | README estima horas de fila; código limita mensagens/bytes e ingestor pode descartar | Ensaiar queda de conexão e banco, contabilizar perdas/duplicatas |
 | D11 | Rota segura é autonomia? | App envia pontos; não há consumidor em `robo/rota/comando` | Planejamento de rota implementado; execução autônoma futura |
 | D12 | Commit local é melhoria inédita? | SHAs locais fora do remoto, mas árvores idênticas a squashes publicados | Usar a análise Git antes de planejar push/merge |
+
+## Andamento conferido em 26/12/2026
+
+| ID | O que mudou | Fonte |
+|---|---|---|
+| D01 | Módulo identificado e ligado em 20/09, sem emitir dados. Serviço não instalado. **Segue aberta** | [[wiki/modulos/gps]] |
+| D02 | O robô **não** se move: os serviços não estão no Pi e não ligam com a `main` (CO-01) | [[wiki/planejamento/prioridades]] |
+| D03 | **Respondida:** a nuvem está na VM do LARCC desde 02/10 | [[wiki/historico/registro-de-trabalho]] |
+| D04 | **Respondida no código:** ESP32 removido em 14/09 (`aab4f69`). Falta o ensaio | [[wiki/modulos/legado-esp32]] |
+| D05 | Face lê o switch de IA (21/09) e publica números da conversa (04/12). Fala e bateria seguem sem integração | [[wiki/api/contrato-mqtt]] |
+| D08 | Modelos em uso: `atlas-qwen-r2` e `vosk-pt-atlas` (22/11) | [[wiki/modulos/roboteye]] |
+| D10 | A fila do Pi se perde em queda de energia (CO-07, reproduzido em software). Falta ensaiar no robô | [[wiki/planejamento/prioridades]] |
+| D11 | Continua: ninguém consome a rota. O app diz "enviada" mesmo assim (APP-16) | [[wiki/planejamento/prioridades]] |
+
+D06, D07, D09 e D12 não foram reconferidas.
+
+Divergências novas:
+
+| ID | Questão | Evidências em conflito | Tratamento / ação |
+|---|---|---|---|
+| D13 | Em que pinos ligar o GPS? | `orquestrador/docs/setup-gps.md` manda usar os pinos 8/10 e diz que o Bluetooth tem UART própria; o diagnóstico no Pi em 20–21/09 concluiu que 8/10 são do Bluetooth e passou para 21/24 | Conferir na bancada e corrigir a fonte errada |
+| D14 | Os motores são de passo ou DC? | O código aciona passo com TMC2209; `orquestrador/docs/plano-ponte-h.md` estuda DC com ponte H | Olhar o motor montado antes de instalar o serviço |
 
 ## Correções no vault anterior
 

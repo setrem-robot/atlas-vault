@@ -130,7 +130,7 @@ Detalhe de cada um em [[wiki/modulos/index|Catálogo dos componentes]].
 | Saber o que funciona hoje | [[wiki/estado/atual\|Estado atual]] · [[wiki/estado/divergencias\|Divergências]] |
 | Escolher a próxima tarefa | [[wiki/planejamento/prioridades\|Prioridades]] |
 | Ver como as peças conversam | [[wiki/arquitetura/mapa-comunicacao\|Mapa de comunicação]] · [[wiki/api/contrato-mqtt\|Contrato MQTT]] |
-| Consultar a revisão técnica | [[wiki/revisoes/2026-09-09-revisao-tecnica\|16 achados]] |
+| Consultar a revisão técnica | [[wiki/revisoes/2026-09-09-revisao-tecnica\|16 achados de setembro]] |
 | Ligar, operar ou diagnosticar | [[wiki/configuracao/setup-completo\|Operação]] · [[wiki/configuracao/diagnostico\|Diagnóstico]] |
 | Saber o que já foi feito | [[wiki/historico/registro-de-trabalho\|Registro de trabalho]] |
 | Planejar um ensaio | [[wiki/planejamento/validacao\|Protocolos de validação]] |

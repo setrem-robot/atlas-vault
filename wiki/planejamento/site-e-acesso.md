@@ -24,7 +24,7 @@ Menu comum: Projeto · Como funciona · Resultados · Equipe · Painel · Entrar
 
 ## Uma landing page mais bonita e informativa
 
-Direção visual: manter os olhos e a identidade verde da Atlas; fundo escuro, texto claro, espaços maiores e hierarquia tipográfica consistente. Usar fotografias reais do robô como destaque, diagramas simples e poucas animações discretas. Contraste, foco de teclado e redução de movimento fazem parte do desenho.
+Direção visual: manter os olhos e a identidade ciano da Atlas (`#04C9FD`; era verde até dezembro); fundo escuro, texto claro, espaços maiores e hierarquia tipográfica consistente. Usar fotografias reais do robô como destaque, diagramas simples e poucas animações discretas. Contraste, foco de teclado e redução de movimento fazem parte do desenho.
 
 | Seção, na ordem da página | Conteúdo necessário | Fonte a preparar |
 |---|---|---|

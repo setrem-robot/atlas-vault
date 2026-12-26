@@ -2,7 +2,7 @@
 title: "Plano do projeto — da demonstração à operação"
 tipo: planejamento
 estado_documental: proposto-com-base-verificada
-atualizado: 2026-09-11
+atualizado: 2026-12-26
 tags: [atlas, planejamento]
 ---
 
@@ -16,7 +16,22 @@ tags: [atlas, planejamento]
 
 Este é o plano central de evolução, não um diário. `PL-*` identifica entregas; `AT-*` mantém exclusivamente os achados da revisão técnica. Os antigos códigos do backlog não correspondem aos achados e não devem ser usados para atribuir trabalho novo. Nenhuma implementação é concluída por aparecer neste plano.
 
-## O que foi conferido
+## Situação em 26/12/2026
+
+| Entrega | Situação | O que trava |
+|---|---|---|
+| PL-00 | Em andamento | Pi desligado; versão da VM não conferida |
+| PL-01 | Em andamento | AT-04, CO-01, CO-02 e CO-03 corrigidos em branch, sem aprovação; AT-01 pendente; AT-08 depende do dono |
+| PL-02 | Não começou | PL-01, CO-04, CO-05 e a bancada |
+| PL-03 | Modelos prontos (22/11) | Voz humana sem ensaio; C-01 a C-03 |
+| PL-04 | Em andamento | AT-03 e correções da nuvem em branch, sem aprovação; GPS sem dados |
+| PL-05 | Não começou | As quatro acima |
+| PL-06 | No ar | Tema ciano não publicado |
+| PL-07 a PL-09 | Não começaram | — |
+
+Nenhuma correção foi aprovada, homologada ou publicada. Achados e commits em [[wiki/planejamento/prioridades]].
+
+## O que foi conferido em 11/09
 
 Inspeção local e consultas públicas em 11/09/2026, sem novos ensaios físicos ou execução das suítes completas.
 
@@ -126,6 +141,6 @@ Cada pacote recebe responsável, tamanho estimado e data somente após confirmar
 
 ## Fontes e manutenção
 
-Código inspecionado: `app/lib/services/robot_connection.dart`; `orquestrador/cloud/api/app/{main,banco,seguranca}.py`; `cloud/api/tests/test_banco.py`; histórico Git dos três repos. Referências: [[wiki/revisoes/2026-09-09-revisao-tecnica]], [[wiki/planejamento/onde-queremos-ir]], [[wiki/planejamento/validacao]], [[wiki/planejamento/equipe-e-entregas]] e [[wiki/site-e-painel]].
+Código inspecionado: `app/lib/services/robotConnection.dart` (antes `robot_connection.dart`); `orquestrador/cloud/api/app/{main,banco,seguranca}.py`; `cloud/api/tests/test_banco.py`; histórico Git dos três repos. Referências: [[wiki/revisoes/2026-09-09-revisao-tecnica]], [[wiki/planejamento/onde-queremos-ir]], [[wiki/planejamento/validacao]], [[wiki/planejamento/equipe-e-entregas]] e [[wiki/site-e-painel]].
 
 Atualizar a seção correspondente quando uma decisão mudar. O plano descreve destino, dependências e aceite; os contratos permanecem nos repositórios. Uma alteração aceita em software não encerra o ensaio físico correspondente.

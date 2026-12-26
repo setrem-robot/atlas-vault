@@ -18,11 +18,13 @@ tags:
 
 ---
 
+Em 26/12/2026 foram conferidos só RobotEye, Vosk, Whisper e o vocabulário do vault.
+
 ## As três partes do robô
 
 | Termo | O que é |
 |---|---|
-| **RobotEye** | O repositório `atlas_ai_v2`, apelidado de "a cara". Face animada, voz, IA e escuta. É o único que está instalado no Pi hoje. |
+| **RobotEye** | O repositório `atlas_ai_v2`, apelidado de "a cara". Face animada, voz, IA e escuta. No Pi rodam ele e, do corpo, só o serviço `telemetria`. |
 | **orquestrador** | O repositório do "corpo": motores, GPS, Wi-Fi e a nuvem. **Cuidado:** a classe `Assistant` do RobotEye também "orquestra" (liga IA + memória + voz), mas não tem relação com este repositório. |
 | **app** | O repositório `aplicativo`, o "controle". Flutter, roda no celular. |
 | **Atlas** | O robô inteiro, e também o nome que o desperta quando alguém fala com ele. |
@@ -50,8 +52,8 @@ tags:
 | Termo | O que é | Pegadinha daqui |
 |---|---|---|
 | **STT** | *Speech-to-Text* — transformar voz em texto. | |
-| **Vosk** | Motor de STT que reconhece **enquanto a pessoa fala**. É o padrão atual. | Rápido (85 ms) e impreciso: ouve "classe" no lugar de "Atlas" |
-| **Whisper** | Motor de STT que só começa **depois** da frase inteira. | Entende bem, mas custa ~2 s de silêncio depois de cada pergunta |
+| **Vosk** | Motor de STT que reconhece **enquanto a pessoa fala**. É o padrão atual. | O modelo pequeno ouvia "classe" no lugar de "Atlas"; o `vosk-pt-atlas` (22/11) acerta 79% das frases de teste |
+| **Whisper** | Motor de STT que só começa **depois** da frase inteira. | Entende bem, mas custa ~2 s por pergunta. Não carrega com o código atual (C-11) |
 | **TTS** | *Text-to-Speech* — transformar texto em voz. | |
 | **Piper** | Motor de voz **local**. A voz `dii` é dele. | Rápido (~500 ms), sem internet |
 | **Edge TTS** | Motor de voz **online**, da Microsoft. A voz `francisca` é dele. | Mais bonita, mas ~1,4 s e depende de internet |
@@ -107,7 +109,11 @@ tags:
 | **análise estática** | Lido no código, não executado |
 | **planejado** | Ainda não existe |
 | **AT-01 … AT-16** | Os achados da [[wiki/revisoes/2026-09-09-revisao-tecnica\|revisão técnica]], com IDs estáveis |
-| **DEC-01 … DEC-11** | As decisões de arquitetura, em [[wiki/decisoes/registro]] |
+| **CO, APP, C, NUV** | Os achados da auditoria de 26/12: corpo, app, voz/rosto e nuvem. Ver [[wiki/planejamento/prioridades]] |
+| **corrigido em branch** | Escrito e testado pelo autor; ainda sem aprovação |
+| **homologado em software** | Aprovado e testado no ambiente de homologação, sem robô |
+| **publicado** | Chegou aos celulares, ao servidor ou à branch que o robô usa |
+| **DEC-01 … DEC-14** | As decisões de arquitetura, em [[wiki/decisoes/registro]] |
 | **T-CONTROLE, T-IA** | Protocolos de ensaio em [[wiki/planejamento/validacao]] |
 | **coleta** | Um retrato datado de algo (Git, árvore de arquivos). Não é telemetria atual. |
 
