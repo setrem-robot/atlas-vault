@@ -2,7 +2,7 @@
 title: "Contrato MQTT e BLE — o que o código usa"
 tipo: contrato
 estado_documental: revisado
-atualizado: 2026-09-21
+atualizado: 2026-12-26
 tags:
   - atlas
   - contrato
@@ -11,7 +11,7 @@ tags:
 # Contrato MQTT e BLE — o que o código usa
 
 > [!info] Referência reconciliada com o código
-> O contrato original do orquestrador ainda descreve ESP32 obrigatório em alguns parágrafos. Aqui o caminho principal é BLE no Pi, e os nomes/payloads foram conferidos nos produtores, roteador e consumidores.
+> Conferida em 26/12/2026 com app `0b418e3`, orquestrador `f9f9874` e RobotEye `78c8b96`. O contrato primário é `orquestrador/docs/contrato-mqtt.md`.
 
 ## BLE e entrada
 
@@ -52,7 +52,7 @@ As letras corretas são F/B/L/R/S. `R` não significa ré e `D` não é direçã
 {"tipo":"ia","modo":"nuvem"}
 ```
 
-`ia.modo` ∈ `{local, nuvem}` — adicionado em 21/09. É o **único comando consumido pela cara (RobotEye), não pelo roteador**: troca qual modelo de linguagem responde. `local` = modelo do próprio Pi (`gemma3:1b`, offline e mais rápido); `nuvem` = modelo maior na rede (`qwen3:8b`), com queda automática para o local. O RobotEye assina `robo/comando/entrada` direto (`core/controle.py`); o roteador do orquestrador descarta este `tipo` como qualquer outro que não seja dele. Ver [[wiki/modulos/roboteye]].
+`ia.modo` ∈ `{local, nuvem}` — adicionado em 21/09. É o **único comando consumido pela cara (RobotEye), não pelo roteador**: troca qual modelo de linguagem responde. `local` = modelo do próprio Pi; `nuvem` = modelo de uma máquina da rede, com queda automática para o local. Desde 22/11 o Pi não tem IA de rede configurada, então o switch não troca nada na prática. O RobotEye assina `robo/comando/entrada` direto (`core/controle.py`); o roteador do orquestrador descarta este `tipo` como qualquer outro que não seja dele. Ver [[wiki/modulos/roboteye]].
 
 Velocidade é limitada a 0–100, padrão 60. Eixos são limitados a -1–1; positivo linear avança e positivo angular gira à direita. Ausência de um eixo zera só aquele eixo. A parada normalizada é `{"acao":"parar","velocidade":0}`.
 
@@ -90,10 +90,16 @@ As coordenadas acima são ilustrativas. O roteador valida cada mensagem; não re
 | `robo/sistema/wifi` | wifi | Sim | `robo/telemetria/wifi` |
 | `robo/sistema/bateria` | A definir | Previsto pelo contrato | `robo/telemetria/bateria` |
 | `robo/telemetria/sistema` | telemetria | Não (QoS 1, sem retain) | publica **direto** aqui (não espelha) |
+| `robo/telemetria/escuta` | RobotEye | Não (QoS 0) | publica **direto**; ainda não instalado no Pi |
+| `robo/telemetria/ia` | RobotEye | Não (QoS 0) | publica **direto**; ainda não instalado no Pi |
 
 GPS inclui `lat`, `lon`, `fix`, `satelites`, `altitude_m`, `velocidade_kmh`, `rumo` e `ts`. Motores incluem `acao`, `velocidade`, `esquerda`, `direita` e eventualmente `motivo`. Wi-Fi publica `conectado`, `ssid`, `ip`, `ts`. O formato previsto de bateria usa `percentual` e `tensao_v`.
 
 **Saúde do Pi** (`robo/telemetria/sistema`, serviço `telemetria`, a cada 30 s): publica **direto** no destino de telemetria — a saúde do Pi só serve ao histórico, não tem consumidor local a espelhar. Payload: `ts`, `temperatura_c`, `throttled` (cada bit de `vcgencmd get_throttled` aberto em booleano + `ok` + `hex`), `cpu` (`uso_pct`, `por_nucleo` [%], `freq_mhz`, `governor`, `voltagem_v`), `carga` (1/5/15 min), `processos` (`rodando`/`total`), `memoria` (`total_mb`, `disponivel_mb`, `uso_pct`, `swap_total_mb`, `swap_usado_mb`), `disco` (`total_gb`, `livre_gb`, `uso_pct`), `uptime_s`, `rede` (`rx_mb`/`tx_mb` por interface), `wifi` (`link`, `sinal_dbm` — `null` no cabo). Campos que a máquina não expõe viram `null`, nunca um zero falso.
+
+**Conversa** (desde 04/12, `core/telemetriaConversa.py`): `escuta` traz `ts`, `aceita`, `palavras`, `ms`, `modelo`; `ia` traz `ts`, `modelo`, `origem`, `ate_falar_s`, `resposta_s`, `palavras`. Só números, nunca o texto falado.
+
+O status dos motores sai **sem `ts`**, então o banco usa a hora de chegada (AT-12).
 
 Os serviços publicam heartbeat em `robo/sistema/heartbeat/<servico>`; a bridge usa `robo/sistema/bridge_status`. Esses tópicos não entram automaticamente no espelhamento de quatro domínios. `robo/voz/intencao` existe como constante, sem que isso comprove um fluxo de intenção integrado.
 
@@ -103,11 +109,11 @@ A publicação da ponte BLE usa QoS 1, sem retain. A bridge replica `robo/teleme
 
 ## Fontes e conferência
 
-- [orquestrador/pi/services/_common/src/robo_common/topics.py](https://github.com/setrem-robot/orquestrador/blob/98ee681498e05426ff47041ae7f8e7ec97d0ffaf/pi/services/_common/src/robo_common/topics.py)
-- [orquestrador/pi/services/orquestrador/src/orquestrador/roteador.py](https://github.com/setrem-robot/orquestrador/blob/98ee681498e05426ff47041ae7f8e7ec97d0ffaf/pi/services/orquestrador/src/orquestrador/roteador.py)
-- [RobotEye/src/roboteye/ble/nus.py](https://github.com/setrem-robot/atlas_ai_v2/blob/43a6fe025ab5474cc1120d0a71d731392d1234b4/src/roboteye/ble/nus.py)
-- [RobotEye/src/roboteye/ble/mqtt.py](https://github.com/setrem-robot/atlas_ai_v2/blob/43a6fe025ab5474cc1120d0a71d731392d1234b4/src/roboteye/ble/mqtt.py)
-- [orquestrador/docs/contrato-mqtt.md](https://github.com/setrem-robot/orquestrador/blob/98ee681498e05426ff47041ae7f8e7ec97d0ffaf/docs/contrato-mqtt.md)
+- [orquestrador/pi/services/_common/src/roboCommon/topics.py](https://github.com/setrem-robot/orquestrador/blob/f9f9874666c60cb3bced93d3e2d66c72481a965c/pi/services/_common/src/roboCommon/topics.py)
+- [orquestrador/pi/services/orquestrador/src/orquestrador/roteador.py](https://github.com/setrem-robot/orquestrador/blob/f9f9874666c60cb3bced93d3e2d66c72481a965c/pi/services/orquestrador/src/orquestrador/roteador.py)
+- [RobotEye/src/roboteye/ble/nus.py](https://github.com/setrem-robot/atlas_ai_v2/blob/78c8b96826cedeac27f652d8decb487fb82fcb11/src/roboteye/ble/nus.py)
+- [RobotEye/src/roboteye/ble/mqtt.py](https://github.com/setrem-robot/atlas_ai_v2/blob/78c8b96826cedeac27f652d8decb487fb82fcb11/src/roboteye/ble/mqtt.py)
+- [orquestrador/docs/contrato-mqtt.md](https://github.com/setrem-robot/orquestrador/blob/f9f9874666c60cb3bced93d3e2d66c72481a965c/docs/contrato-mqtt.md)
 
 ---
 [[INICIO|Início]] · [[wiki/meta/fontes|Fontes e limites da documentação]]
