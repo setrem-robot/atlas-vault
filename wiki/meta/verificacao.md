@@ -72,7 +72,7 @@ Escuta, movimento, fatos e nuvem atualizados em 26/12/2026; a tabela de ambiente
 |---|---|
 | **Observado** | Disse que a Setrem fica na cidade de **"Balsy"**. A persona diz "Três de Maio" três vezes e nunca menciona Balsy. Em outra rodada inventou "Em 1922, a Setrem tinha 1.500 estudantes". |
 | **Causa provável** | `gemma3:1b` confabulando — um bilhão de parâmetros é pouco para ancorar fatos. |
-| **O que mudou** | Trocado pelo `atlas-qwen-r2` em 22/11: 64/72 na prova. Ainda erra números (6/10 na bateria). |
+| **O que mudou** | Trocado pelo `atlas-qwen-r2` em 22/11: 64/72 na prova. Ainda erra números (6/10 na bateria). O corretor aceita algumas respostas erradas (IA-05). |
 
 ### Nuvem e telemetria
 

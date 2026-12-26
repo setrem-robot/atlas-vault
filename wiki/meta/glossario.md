@@ -109,7 +109,7 @@ Em 26/12/2026 foram conferidos só RobotEye, Vosk, Whisper e o vocabulário do v
 | **análise estática** | Lido no código, não executado |
 | **planejado** | Ainda não existe |
 | **AT-01 … AT-16** | Os achados da [[wiki/revisoes/2026-09-09-revisao-tecnica\|revisão técnica]], com IDs estáveis |
-| **CO, APP, C, NUV** | Os achados da auditoria de 26/12: corpo, app, voz/rosto e nuvem. Ver [[wiki/planejamento/prioridades]] |
+| **CO, APP, C, IA, NUV** | Os achados da auditoria de 26/12: corpo, app, voz/rosto, IA e nuvem. Ver [[wiki/planejamento/prioridades]] |
 | **corrigido em branch** | Escrito e testado pelo autor; ainda sem aprovação |
 | **homologado em software** | Aprovado e testado no ambiente de homologação, sem robô |
 | **publicado** | Chegou aos celulares, ao servidor ou à branch que o robô usa |

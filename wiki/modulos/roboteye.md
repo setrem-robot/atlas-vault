@@ -113,7 +113,9 @@ Substitui o item "Modelo local" acima. Fonte: `RobotEye/TREINO-E-OTIMIZACAO.md`
 
 ## Auditoria de 26/12
 
-27 achados em voz, rosto, página, BLE e atualização; 1097 testes passaram na base. Os piores: a Atlas pode ficar surda (C-01, C-02) ou muda (C-03) até reiniciar, e a atualização pode ficar pela metade (C-05, C-06). Parte está corrigida em branch, **sem aprovação**. Lista em [[wiki/planejamento/prioridades#Voz, rosto, página e BLE (C)|Prioridades]]. A frente de IA ainda não entregou relatório.
+27 achados em voz, rosto, página, BLE e atualização; 1097 testes passaram na base. Os piores: a Atlas pode ficar surda (C-01, C-02) ou muda (C-03) até reiniciar, e a atualização pode ficar pela metade (C-05, C-06). Parte está corrigida em branch, **sem aprovação**. Lista em [[wiki/planejamento/prioridades#Voz, rosto, página e BLE (C)|Prioridades]]. 
+
+Na IA, 22 achados e nenhuma correção ainda: algumas contas saem erradas (IA-01), a resposta velha continua depois de nova pergunta (IA-02) e o corretor da prova aceita respostas erradas (IA-05). Por isso 64/72 e 48/56 são indicação, não medida exata. A `bateria.py` de hoje tem 64 perguntas, não 56.
 
 ## Integrações existentes e ausentes
 

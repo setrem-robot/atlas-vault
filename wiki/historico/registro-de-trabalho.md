@@ -16,11 +16,11 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 
 ---
 
-## 2026-12-26 — Auditoria das quatro frentes e primeiras correções em branch
+## 2026-12-26 — Auditoria das cinco frentes e primeiras correções em branch
 
 **Escopo:** o dono autorizou uma equipe de agentes a auditar e corrigir o código, cada um em uma cópia e uma branch `equipe/*`, com outro agente validando.
 
-**Situação às 16:52:** nada foi aprovado, homologado, publicado nem testado no robô. Ninguém acessou o Pi, a VM nem o broker.
+**Situação às 16:55:** nada foi aprovado, homologado, publicado nem testado no robô. Ninguém acessou o Pi, a VM nem o broker.
 
 **Auditado** (relatórios internos de 26/12):
 
@@ -30,13 +30,14 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 | Corpo | orquestrador `f9f9874` | 24 (CO-01 a CO-24) | 131 passaram |
 | Nuvem e site | orquestrador `f9f9874` | 23 (NUV-01 a NUV-23) | API 40, mais os dois testes do site |
 | Voz, rosto, página e BLE | RobotEye `78c8b96` | 27 (C-01 a C-27) | 1097 passaram |
-| IA | RobotEye `78c8b96` | relatório ainda não entregue | — |
+| IA | RobotEye `78c8b96` | 22 (IA-01 a IA-22) | 1097 passaram; o modelo treinado não foi rodado |
 
 **O mais importante:**
 
 - **CO-01:** nenhum serviço do corpo liga com a `main`. A troca de nomes para camelCase (`ab0cc08`, 14/09) mudou também um argumento da biblioteca MQTT. É a mesma causa da voz e da ponte BLE quebradas em 21/09. Atualizar o orquestrador no Pi hoje derrubaria a telemetria.
 - Os testes passavam porque nenhum criava o cliente MQTT de verdade.
 - A mesma troca de nomes quebrou a paginação de eventos (NUV-01) e o carregamento de Whisper e Kokoro (C-11).
+- **IA-05 a IA-07:** o corretor da prova e da bateria aceita algumas respostas erradas, houve uma rodada só e parte das perguntas está no treino. As notas 64/72 e 48/56 e o "platô" de 22/11 ficam como indicação, não como prova.
 - AT-01 segue no app. AT-04 foi reproduzido com broker real.
 - AT-02: a correção de 10/09 funciona (limite de 8 s visto em conexão real); faltava só tratar senha com espaço ou aspas.
 
@@ -44,9 +45,9 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 
 | Branch | Commits | Achados |
 |---|---|---|
-| `equipe/corpo` | `67fd14e`, `f95fbf3`, `0545410`, `be0b14a`, `c201f6a` | CO-01, AT-07 (roteador), CO-02 e CO-15, CO-03, AT-04 (motores) |
-| `equipe/cara` | `02b8b7f`, `6b40f7d`, `69bfa2d`, `80a6c6a`, `60270ee`, `c9091a7`, `836776f` | C-01, C-03, C-04, AT-07 (ponte), AT-04 (ponte), AT-10 com C-05, C-06, C-16 e C-17, C-08 |
-| `equipe/nuvem` | `0a8d7db`, `a58f230`, `83988e9`, `d84a8b8`, `e40e39e`, `258b780`, `19ba4eb`, `9166024`, `d864ff3`, `013a721`, `d00b244`, `6a3144b`, `d8edeb2` | AT-03, NUV-01, NUV-06, NUV-02, NUV-04, NUV-05, NUV-07, NUV-03, AT-02, NUV-13, NUV-14 e parte do AT-12, NUV-08, NUV-11 |
+| `equipe/corpo` | `67fd14e`, `f95fbf3`, `0545410`, `be0b14a`, `c201f6a`, `4171a8b`, `51b1cae`, `9624724`, `e56c2d6` | CO-01, AT-07 (roteador), CO-02 e CO-15, CO-03, AT-04 (motores), CO-16 e CO-18, CO-06 e CO-08 e parte do AT-12, CO-05 e CO-07, CO-14 |
+| `equipe/cara` | `02b8b7f`, `6b40f7d`, `69bfa2d`, `80a6c6a`, `60270ee`, `c9091a7`, `836776f`, `44b500f`, `988e908`, `fe0f4eb`, `20c37e5`, `3fab56c`, `f2b15d5`, `ea14d7d` | C-01, C-03, C-04, AT-07 (ponte), AT-04 (ponte), AT-10 com C-05, C-06, C-16 e C-17, C-08, AT-13, C-09, AT-04 (hora no comando), C-12, C-07, C-13, C-24 |
+| `equipe/nuvem` | `0a8d7db`, `a58f230`, `83988e9`, `d84a8b8`, `e40e39e`, `258b780`, `19ba4eb`, `9166024`, `d864ff3`, `013a721`, `d00b244`, `6a3144b`, `d8edeb2`, `f48d6c2`, `9c28bba`, `4164375` | AT-03, NUV-01, NUV-06, NUV-02, NUV-04, NUV-05, NUV-07, NUV-03, AT-02, NUV-13, NUV-14 e parte do AT-12, NUV-08, NUV-11, NUV-20 (dois commits), NUV-19 |
 | `equipe/nuvem` (visual) | `754b0e5`, `c123c6c`, `b3c4413`, `d7a3606` | cor da marca #04C9FD no site e ajustes do painel |
 
 `equipe/app`, `equipe/ia` e `equipe/homologacao` ainda não tinham commits.

@@ -16,7 +16,7 @@ Melhorar confiabilidade, organização e escalabilidade da Atlas, mantendo docum
 ## Ordem de leitura
 
 1. [[wiki/estado/atual|Estado atual]] — versão revisada, conhecimento e limites.
-2. [[wiki/planejamento/prioridades|Prioridades]] — IDs estáveis (AT, CO, APP, C, NUV) e próximos trabalhos.
+2. [[wiki/planejamento/prioridades|Prioridades]] — IDs estáveis (AT, CO, APP, C, IA, NUV) e próximos trabalhos.
 3. [[wiki/revisoes/2026-09-09-revisao-tecnica|Revisão técnica]] — evidências e aceite.
 4. [[wiki/arquitetura/visao-geral|Arquitetura]] e [[wiki/arquitetura/mapa-comunicacao|fronteiras]].
 5. `AGENTS.md`, `CLAUDE.md` e documentação do repositório afetado. No RobotEye, ler também `.claude/agents/roboteye-keeper.md` para alterações de código.

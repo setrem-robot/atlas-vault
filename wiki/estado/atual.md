@@ -23,7 +23,7 @@ Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/planejamento/priorida
 |---|---|---|---|
 | Pi 5 | Desligado na última verificação (fora do Tailscale desde ~22/11) | 04/12 | [[wiki/historico/registro-de-trabalho#2026-12-04 (noite) — Telemetria da conversa, app 1.3.0 e mapa corrigido\|registro de 04/12]] |
 | Face, voz, conversa e ponte BLE | Instaladas; a versão com telemetria de escuta e IA **não** está no Pi | 22/11 | [[wiki/historico/registro-de-trabalho#2026-11-22 (noite) — Fim do treino, respostas sem modelo e Pi enxuto\|registro de 22/11]] |
-| IA | `atlas-qwen-r2`, só local: 64/72 na prova, 48/56 na bateria de conversas | 22/11 | mesmo registro |
+| IA | `atlas-qwen-r2`, só local: 64/72 na prova, 48/56 na bateria de conversas. O corretor aceita algumas respostas erradas (IA-05): ler como indicação | 22/11 | mesmo registro |
 | Escuta | `vosk-pt-atlas`: 79% de frases certas no Pi, com áudio de teste. Voz humana no campus **não validada** | 22/11 | [[wiki/modulos/roboteye]] |
 | Serviço `telemetria` (saúde do Pi) | Instalado; publica a cada 30 s quando o Pi está ligado | 02/10 | [[wiki/historico/registro-de-trabalho\|registro de 02/10]] |
 | Roteador, motores, GPS e Wi-Fi | **Não instalados.** Por isso o robô não anda | 12/09 | `orquestrador/MAPA-COMUNICACAO.md` §0 |
@@ -43,18 +43,18 @@ Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/planejamento/priorida
 
 ## Auditoria e correções de 26/12
 
-Cinco frentes: app, corpo, nuvem, IA e voz/rosto. Quatro entregaram relatório até as 16:52; o da IA ainda não existia.
+Cinco frentes: app, corpo, nuvem, IA e voz/rosto. Todas entregaram relatório.
 
-| Etapa | Situação em 26/12, 16:52 |
+| Etapa | Situação em 26/12, 16:55 |
 |---|---|
-| Auditado | app, corpo, nuvem e voz/rosto: 99 achados novos, além dos 16 da revisão de setembro |
+| Auditado | app, corpo, nuvem, voz/rosto e IA: 121 achados novos, além dos 16 da revisão de setembro |
 | Corrigido em branch | Parte da nuvem, da voz/rosto e do corpo, em `equipe/*`, só neste PC |
 | Aprovado pela validação de código | Nada |
 | Homologado em software | Nada |
 | Publicado | Nada |
 | Validado no robô | Nada |
 
-A lista, com IDs e commits, está em [[wiki/planejamento/prioridades]]. O registro está em [[wiki/historico/registro-de-trabalho#2026-12-26 — Auditoria das quatro frentes e primeiras correções em branch|26/12]].
+A lista, com IDs e commits, está em [[wiki/planejamento/prioridades]]. O registro está em [[wiki/historico/registro-de-trabalho#2026-12-26 — Auditoria das cinco frentes e primeiras correções em branch|26/12]].
 
 Testes que passaram na `main` durante a auditoria: RobotEye 1097; corpo 131; API 40. O app não teve teste executado. Esses números não provam que o corpo liga: nenhum teste criava o cliente MQTT, e foi assim que CO-01 passou.
 

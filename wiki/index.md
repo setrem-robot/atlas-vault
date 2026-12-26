@@ -46,7 +46,7 @@ tags:
 |---|---|
 | [[wiki/planejamento/plano-do-projeto\|Plano do projeto]] | Ordem das entregas, dependências, estudo e aceite da demonstração |
 | [[wiki/planejamento/site-e-acesso\|Site, painel e acesso]] | Visual, conteúdo, dados públicos e área com login |
-| [[wiki/planejamento/prioridades\|Prioridades]] | A fila, com IDs estáveis: AT (setembro) e CO, APP, C, NUV (26/12) |
+| [[wiki/planejamento/prioridades\|Prioridades]] | A fila, com IDs estáveis: AT (setembro) e CO, APP, C, IA, NUV (26/12) |
 | [[wiki/planejamento/backlog\|Backlog]] | Lista antiga de setembro; os `AT-*` dela **não** são os das Prioridades |
 | [[wiki/planejamento/onde-queremos-ir\|Onde queremos ir]] | O destino, sem confundir com o presente |
 | [[wiki/planejamento/validacao\|Validação]] | Como provar um avanço, protocolo a protocolo |

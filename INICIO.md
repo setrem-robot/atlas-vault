@@ -85,7 +85,7 @@ flowchart LR
 ## Onde estamos hoje
 
 > [!warning] Auditoria e correções de 26/12
-> Quatro frentes (app, corpo, nuvem, voz e rosto) foram auditadas: 99 achados novos.
+> Cinco frentes (app, corpo, nuvem, IA, voz e rosto) foram auditadas: 121 achados novos.
 > A equipe está corrigindo em branches locais. **Nada foi aprovado, homologado,
 > publicado nem testado no robô ainda.** O corpo não liga com o código atual da
 > `main` (CO-01). Lista em [[wiki/planejamento/prioridades|Prioridades]].
@@ -105,7 +105,7 @@ flowchart LR
 > 1. **Serviços do orquestrador não instalados** — é o que impede o robô de andar. Antes de instalar, corrigir CO-01 a CO-05.
 > 2. **O modelo errava fatos** — mitigado em 22/11 pelo modelo treinado (64/72); os erros restantes estão na prova. Ver [[wiki/estado/divergencias]].
 > 3. **Palavra de despertar** — o Vosk pequeno ouvia "classe" no lugar de "Atlas"; o `vosk-pt-atlas` (22/11) foi refeito para entender a Atlas. Precisão com voz humana no campus ainda não ensaiada.
-> 4. **16 achados da revisão técnica** (AT-01 a AT-16) e 99 da auditoria de 26/12: só o AT-02 tem correção na `main`, e ainda sem aceite completo.
+> 4. **16 achados da revisão técnica** (AT-01 a AT-16) e 121 da auditoria de 26/12: só o AT-02 tem correção na `main`, e ainda sem aceite completo.
 
 ---
 

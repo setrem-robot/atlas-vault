@@ -22,8 +22,8 @@ Este é o plano central de evolução, não um diário. `PL-*` identifica entreg
 |---|---|---|
 | PL-00 | Em andamento | Pi desligado; versão da VM não conferida |
 | PL-01 | Em andamento | AT-04, CO-01, CO-02 e CO-03 corrigidos em branch, sem aprovação; AT-01 pendente; AT-08 depende do dono |
-| PL-02 | Não começou | PL-01, CO-04, CO-05 e a bancada |
-| PL-03 | Modelos prontos (22/11) | Voz humana sem ensaio; C-01 a C-03 |
+| PL-02 | Não começou | PL-01, CO-04, CO-05 (em branch) e a bancada |
+| PL-03 | Modelos prontos (22/11) | Voz humana sem ensaio; C-01 a C-03; IA-01 a IA-05 |
 | PL-04 | Em andamento | AT-03 e correções da nuvem em branch, sem aprovação; GPS sem dados |
 | PL-05 | Não começou | As quatro acima |
 | PL-06 | No ar | Tema ciano não publicado |
