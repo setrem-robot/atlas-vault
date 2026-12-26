@@ -2,7 +2,7 @@
 title: "Git — publicado, local e instalado"
 tipo: estado
 estado_documental: revisado
-atualizado: 2026-09-09
+atualizado: 2026-12-26
 tags:
   - atlas
   - estado
@@ -10,7 +10,21 @@ tags:
 
 # Git — publicado, local e instalado
 
-## Retrato da coleta
+## Conferência de 26/12/2026
+
+Lida com `git rev-parse` e `git status` em `~/SetremRobot`, sem novo `fetch` nesta nota.
+
+| Pasta | Branch ativa | HEAD | Igual ao `origin/main` conhecido |
+|---|---|---|---|
+| app | main | `0b418e3` | sim |
+| orquestrador | main | `f9f9874` | sim |
+| RobotEye | producao | `78c8b96` | sim (`main` = `producao`) |
+
+As correções da equipe estão em cópias separadas, em branches locais `equipe/*`, sem push. Ver [[wiki/planejamento/prioridades]].
+
+O que segue é o retrato de 09/09/2026, mantido como histórico.
+
+## Retrato da coleta (09/09/2026)
 
 As referências de `origin` foram atualizadas com `git fetch`, sem checkout, merge, reset, commit ou push. Foram examinadas **todas as branches locais**, além da árvore de trabalho e dos históricos remotos disponíveis.
 
@@ -40,7 +54,7 @@ As branches `ios-e-parada-automatica`, `motores-escalaveis`, `parada-automatica`
 
 Uma referência marcada como `gone` significa que o upstream configurado não está disponível; não significa trabalho perdido ou não integrado. Contagens por branch podem repetir ancestrais e não devem ser somadas para obter o total único.
 
-## main e producao no RobotEye
+## main e producao no RobotEye (09/09/2026)
 
 `origin/main` está em `e1b26d7`; `origin/producao` está em `43a6fe0`. A branch de produção tem 13 commits exclusivos pelo grafo em relação à main, mas o diff de árvores mostra apenas **o modo de `scripts/bench-radio.sh`, de 100755 em main para 100644 em producao**, sem mudança de conteúdo textual. Isso pode importar para executar o script diretamente no Linux, porém não são 13 funcionalidades faltantes na main.
 
@@ -54,10 +68,10 @@ O updater do RobotEye possui seleção de branch e serviço próprio. A coleta d
 - [[fontes/auditoria/equivalencia-branches.json|Resultado de equivalência de árvores e patches]]
 - [[wiki/meta/historicos-git|Histórico completo coletado por repositório]]
 
-No PowerShell:
+No terminal do WSL:
 
-```powershell
-python D:\SetremRobot\AtlasVault\ferramentas\atualizar_git.py --fetch
+```bash
+python3 ~/SetremRobot/AtlasVault/ferramentas/atualizar_git.py --fetch
 ```
 
 Cada execução cria novos arquivos com data/hora, preservando os anteriores. O script não publica, mescla nem altera código. Sem `--fetch`, o retrato usa referências possivelmente antigas. Revise esta nota e o estado atual após uma nova coleta; a narrativa não é reescrita automaticamente.
