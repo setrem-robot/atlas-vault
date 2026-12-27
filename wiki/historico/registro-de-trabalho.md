@@ -24,7 +24,7 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 |---|---|
 | orquestrador [#36](https://github.com/setrem-robot/orquestrador/pull/36) e [#37](https://github.com/setrem-robot/orquestrador/pull/37) | Segunda rodada do corpo e da nuvem; `main` em `b4d984a` |
 | [atlas_ai_v2 #46](https://github.com/setrem-robot/atlas_ai_v2/pull/46) | Segunda rodada de voz e rosto; `main` em `c127662` |
-| [aplicativo #25](https://github.com/setrem-robot/aplicativo/pull/25) | App, as duas rodadas; `main` em `128da02` |
+| [aplicativo #25](https://github.com/setrem-robot/aplicativo/pull/25) | App, as duas rodadas; `main` em `128da02`. Publicação concluída |
 
 Os PRs #33, #34, #35, #44 e #45 foram juntados em 26/12.
 
