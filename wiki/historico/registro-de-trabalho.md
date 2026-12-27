@@ -2,7 +2,7 @@
 title: "Registro de trabalho"
 tipo: historico
 estado_documental: em_uso
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 tags:
   - atlas
   - historico
@@ -15,6 +15,28 @@ Exigido por `AGENTS.md`: cada tarefa que altera software, implanta ou valida dei
 Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[wiki/historico/linha-do-tempo]] e [[wiki/diario/2026-09-09]].
 
 ---
+
+## 2026-12-27 (madrugada) — Tudo na `main`
+
+**Autorizado pelo dono:** validar e juntar todos os PRs, inclusive o do app, que publica nos celulares.
+
+| PR | Conteúdo |
+|---|---|
+| orquestrador [#36](https://github.com/setrem-robot/orquestrador/pull/36) e [#37](https://github.com/setrem-robot/orquestrador/pull/37) | Segunda rodada do corpo e da nuvem; `main` em `b4d984a` |
+| [atlas_ai_v2 #46](https://github.com/setrem-robot/atlas_ai_v2/pull/46) | Segunda rodada de voz e rosto; `main` em `c127662` |
+| [aplicativo #25](https://github.com/setrem-robot/aplicativo/pull/25) | App, as duas rodadas; `main` em `128da02` |
+
+Os PRs #33, #34, #35, #44 e #45 foram juntados em 26/12.
+
+**Evidência:** revisão de código e visual aprovadas; duas rodadas iguais da homologação (03:32 e 03:40), 43 verificações e 0 falhas, com corpo `9c71833`, nuvem `23bfdfd` e cara+IA `4a00e1e`. A `main` tem o mesmo conteúdo homologado. STOP até o motor simulado: 10 ms. 5000 mensagens guardadas sobem em 19 s, sem repetição.
+
+**Achado no caminho:** na criação do banco, a API esperava 5 s à toa, porque o banco se dizia pronto antes de atender pela rede. Corrigido em `8770f10` e `23bfdfd`.
+
+**No Pi, em 26/12 às 22:46**, o dono aplicou `ajustar-pi.sh`: boot de 25 para 19 s e placa de som reconhecida. Volta: `sudo ./ajustar-pi.sh --desfazer`.
+
+**Fora da `main`:** o workflow de testes do app (`d355ff6`), porque o login do GitHub não tem a permissão `workflow`.
+
+**Não feito:** instalar no Pi, atualizar a VM, testar no robô, ligar motores.
 
 ## 2026-12-26 (fim da noite) — PRs abertos e segunda rodada
 

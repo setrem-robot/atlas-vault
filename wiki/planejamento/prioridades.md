@@ -2,7 +2,7 @@
 title: "Prioridades — a fila de trabalho"
 tipo: planejamento
 estado_documental: revisado
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 tags:
   - atlas
   - planejamento
@@ -15,30 +15,30 @@ tags:
 Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/revisoes/2026-09-09-revisao-tecnica|Evidências e critérios de aceite dos AT]]
 
 > [!warning] Nada desta lista está concluído
-> Em 26/12, às 21:10, 97 dos 137 itens têm correção em branches locais `equipe/*`, todas aprovadas pelos validadores. Corpo, nuvem, cara e IA passaram na homologação em software; o app foi aprovado, mas ficou fora do roteiro. **Nada foi enviado, publicado nem testado no robô.** A `main` continua com os defeitos.
+> Em 27/12, 105 dos 137 itens têm correção na `main` (orquestrador `b4d984a`, RobotEye `c127662`, app `128da02`). Corpo, nuvem, cara e IA passaram na homologação em software; o app foi aprovado, mas ficou fora do roteiro. **Nada foi instalado no Pi ou na VM, nem testado no robô.** Onde a tabela diz "em branch", a correção já está na `main`.
 
 > [!warning] Controle primeiro
-> CO-01, CO-02, CO-03, AT-01 e AT-04 têm correção só em branch: publicar e validar na bancada antes de qualquer movimento real. Esta lista não autoriza implantação.
+> CO-01, CO-02, CO-03, AT-01 e AT-04 têm correção na `main`, ainda não instalada: instalar e validar na bancada antes de qualquer movimento real. Esta lista não autoriza implantação.
 
-## Contagem em 26/12, 21:10
+## Contagem em 27/12
 
 | Frente | Corrigidos | Pendentes | Total |
 |---|---|---|---|
 | Revisão de setembro (AT) | 7 | 9 | 16 |
 | Corpo (CO) | 19 | 5 | 24 |
-| Aplicativo (APP) | 16 | 9 | 25 |
-| Voz, rosto, página e BLE (C) | 18 | 9 | 27 |
+| Aplicativo (APP) | 19 | 6 | 25 |
+| Voz, rosto, página e BLE (C) | 19 | 8 | 27 |
 | IA (IA) | 20 | 2 | 22 |
-| Nuvem e site (NUV) | 17 | 6 | 23 |
-| **Total** | **97** | **40** | **137** |
+| Nuvem e site (NUV) | 21 | 2 | 23 |
+| **Total** | **105** | **32** | **137** |
 
-"Corrigido" é correção completa em branch, não item concluído. Item **parcial** conta como pendente. AT-02 conta como corrigido: a parte principal está na `main` e o resto, em branch.
+"Corrigido" é correção completa na `main`, não item concluído. Item **parcial** conta como pendente.
 
 ## Os primeiros da fila
 
-1. **Publicar com autorização do dono:** juntar as branches, instalar no Pi e atualizar a VM. A ponte e os motores vão juntos (AT-04).
+1. **Instalar com o dono por perto:** Pi e VM. A ponte e os motores vão juntos (AT-04).
 2. **Validar no robô:** ligar e parar, primeiro na bancada, com as rodas no ar. Protocolo em [[wiki/planejamento/validacao]].
-3. **P1 ainda pendentes:** C-02, AT-05, AT-06, AT-08 e AT-09. Não há P0 sem correção em branch.
+3. **P1 ainda pendentes:** AT-05, AT-06, AT-08 e AT-09. Não há P0 sem correção na `main`.
 4. **Testes automáticos:** AT-15.
 5. **Depois:** os demais P2 e P3 pendentes.
 
@@ -50,7 +50,7 @@ Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/revisoes/2026-09-09-r
 | AT-02 | P1 | Conninfo inválido na API | em validacao | `836593f` na `main` desde 10/09; conexão real mostrou limite de 8 s. Escape da senha homologado em software, `equipe/nuvem` `d864ff3` |
 | AT-03 | P1 | Consultas bloqueantes | em andamento | Homologado em software, `equipe/nuvem` `0a8d7db` |
 | AT-04 | P1 | Comandos antigos na fila MQTT | em andamento | Homologado em software com ponte e motores juntos: `equipe/cara` `60270ee`, `fe0f4eb` e `equipe/corpo` `c201f6a`. Os dois lados têm de ir juntos ao robô |
-| AT-05 | P1 | Perdas e duplicações de telemetria | em andamento | **Parcial.** Queda e volta homologadas em software (5000 de 5000 mensagens): `equipe/nuvem` `42e3844`, `97de9bc` e `equipe/corpo` `9624724`. **Falta:** evitar linha repetida na reentrega e ensaiar com o Pi e a VM |
+| AT-05 | P1 | Perdas e duplicações de telemetria | em andamento | **Parcial.** Queda e volta homologadas em software (5000 de 5000 mensagens): `equipe/nuvem` `42e3844`, `97de9bc` e `equipe/corpo` `9624724`. Linha repetida na reentrega: corrigida em `24b0fa3`. **Falta:** ensaiar com o Pi e a VM, e tratar as repetidas já gravadas |
 | AT-06 | P1 | Identidade e isolamento por robô | pendente | 26/12: segue valendo |
 | AT-07 | P1 | Credenciais Wi-Fi nos logs | em andamento | Homologado em software, nos dois lados: `equipe/cara` `80a6c6a`, `6736ac9` e `equipe/corpo` `f95fbf3` |
 | AT-08 | P1 | Autorização do controle BLE | bloqueado | Depende de decisão do dono sobre pareamento |
@@ -60,7 +60,7 @@ Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/revisoes/2026-09-09-r
 | AT-12 | P2 | Contrato de tempo, payload e cursor | em andamento | **Parcial.** Homologado em software: `equipe/nuvem` `d00b244` e `equipe/corpo` `51b1cae`. Falta o cursor |
 | AT-13 | P2 | Limites do servidor de configuração | em andamento | Homologado em software, `equipe/cara` `44b500f`, `a50ae6e` |
 | AT-14 | P2 | Instalação integrada de broker | em andamento | **Parcial.** Receita do broker e instalador homologados do zero, em x86 (CO-04, CO-05). Falta a instalação integrada |
-| AT-15 | P2 | CI e testes das fronteiras | em andamento | **Parcial.** Roteiro único em `equipe/homologacao` até `8a62015`. Falta CI nos repositórios: o app ainda publica sem testar |
+| AT-15 | P2 | CI e testes das fronteiras | em andamento | **Parcial.** Roteiro único em `equipe/homologacao` até `8a62015`. Workflow de testes do app pronto e aprovado (`d355ff6`), fora da `main`: o envio exige a permissão `workflow` no login do GitHub. O app ainda publica sem testar |
 | AT-16 | P2 | Operação, backups e recursos | pendente | 26/12: segue sem backup do banco no repositório. O teto de log dos contêineres está em NUV-09 |
 
 ## Achados novos da auditoria de 26/12
@@ -122,12 +122,12 @@ Evidência: **R** reproduzido em software · **E** análise estática (leitura d
 | APP-16 | P2 | Rota "enviada" sem confirmação do robô | E | em andamento, **parcial**: `equipe/app` `312c90f`. O texto avisa que o robô ainda não segue a rota; falta a confirmação |
 | APP-17 | P3 | STOP vai uma vez só, sem confirmação | E | em andamento: corrigido em branch, `equipe/app` `9000a3f`. O STOP é repetido; confirmação do robô não existe |
 | APP-18 | P3 | Falha ao checar atualização aparece como "atualizada" | E | em andamento: corrigido em branch, `equipe/app` `e5dcac2` |
-| APP-19 | P3 | Ajustes gravam antes de testar | E | pendente |
+| APP-19 | P3 | Ajustes gravam antes de testar | E | em andamento: na `main`, `036ccab` |
 | APP-20 | P3 | Idade ausente vira "agora" | E | em andamento: corrigido em branch, `equipe/app` `295b17e` |
-| APP-21 | P3 | Filtro com as 5 fontes antigas volta para "todas" | E | pendente |
+| APP-21 | P3 | Filtro com as 5 fontes antigas volta para "todas" | E | em andamento: na `main`, `eec9ea2` |
 | APP-22 | P3 | Toque no gráfico pode passar do fim da série | E | em andamento: corrigido em branch, `equipe/app` `475ee05` |
-| APP-23 | P3 | Queda não mostra o erro nem oferece reconectar | E | pendente |
-| APP-24 | P3 | Regras da esteira de publicação | E | pendente |
+| APP-23 | P3 | Queda não mostra o erro nem oferece reconectar | E | em andamento: na `main`, `e290600` |
+| APP-24 | P3 | Regras da esteira de publicação | E | em andamento, **parcial**: ver AT-15 |
 | APP-25 | P3 | iOS ainda com identificador de exemplo | E | pendente |
 
 ### Voz, rosto, página e BLE (C)
@@ -135,7 +135,7 @@ Evidência: **R** reproduzido em software · **E** análise estática (leitura d
 | ID | Prioridade | Trabalho | Evidência | Status |
 |---|---|---|---|---|
 | C-01 | P1 | Surdez permanente quando o modelo falha no meio da resposta | R | em andamento: homologado em software, `equipe/cara` `02b8b7f` |
-| C-02 | P1 | `/parar` deixa o microfone fechado | R | em andamento, **parcial**: `equipe/ia` `4d3c7c1`. Resolve parar com o modelo ainda respondendo; com a resposta já pronta e a voz falando, segue (leitura do código) |
+| C-02 | P1 | `/parar` deixa o microfone fechado | R | em andamento: homologado em software, `equipe/ia` `4d3c7c1` e `equipe/cara` `0e3fb81` |
 | C-03 | P1 | Erro inesperado na síntese mata a voz | R | em andamento: homologado em software, `equipe/cara` `6b40f7d` |
 | C-04 | P1 | Dois celulares no BLE perdem comando, inclusive parada | R | em andamento: homologado em software, `equipe/cara` `69bfa2d` |
 | C-05 | P1 | Atualização cortada no meio fica pela metade | R | em andamento: homologado em software, `equipe/cara` `c9091a7` |
@@ -212,13 +212,13 @@ Evidência: **R** reproduzido em software · **E** análise estática (leitura d
 | NUV-14 | P3 | Banco fora e entrada ruim viram erro 500 | R | em andamento: homologado em software, `equipe/nuvem` `d00b244` |
 | NUV-15 | P3 | `publicar-site.sh` não reconhece a montagem atual | E | em andamento: corrigido em branch, `equipe/nuvem` `ed01ce4`. Fora do roteiro |
 | NUV-16 | P3 | Credenciais do túnel além do necessário 🔒 | E | em andamento: corrigido em branch, `equipe/nuvem` `4743f4c`, `f0c588f`. Só documentação e comentário |
-| NUV-17 | P3 | Banco sobe sem o ajuste de memória da imagem | E | pendente |
+| NUV-17 | P3 | Banco sobe sem o ajuste de memória da imagem | E | em andamento: homologado em software, `b81e633`. Vale para banco novo |
 | NUV-18 | P3 | Instrução de schema pode apagar o histórico | E | em andamento, **parcial**: `equipe/nuvem` `7460854`. O comentário foi corrigido; falta a trava no script local |
 | NUV-19 | P3 | Variáveis do `.env` que não chegam à API | E | em andamento: homologado em software, `equipe/nuvem` `4164375` |
 | NUV-20 | P3 | Custo do limitador de pedidos 🔒 | R | em andamento: homologado em software, `equipe/nuvem` `f48d6c2`, `9c28bba` |
-| NUV-21 | P3 | Cabeçalhos de proteção do site 🔒 | E | pendente |
-| NUV-22 | P3 | Documentação automática da API aberta | R | pendente |
-| NUV-23 | P3 | Dependabot não cobre o ingestor nem os Dockerfiles | R | pendente |
+| NUV-21 | P3 | Cabeçalhos de proteção do site 🔒 | E | em andamento: na `main`, `943c978` |
+| NUV-22 | P3 | Documentação automática da API aberta | R | em andamento: na `main`, `03bc1b9` |
+| NUV-23 | P3 | Dependabot não cobre o ingestor nem os Dockerfiles | R | em andamento: na `main`, `0312949` |
 
 ## Decisões que dependem do dono
 

@@ -2,7 +2,7 @@
 title: "Site e painel da Atlas"
 tipo: configuracao
 estado_documental: verificado
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 tags:
   - atlas
   - site
@@ -13,7 +13,7 @@ tags:
 [[wiki/index|Mapa da documentação]] · [[wiki/configuracao/operacao-nuvem|Operação da nuvem]]
 
 > [!info] Conferido no código em 26/12/2026 (orquestrador `f9f9874`)
-> A versão no ar foi vista pela última vez em 05/12 e ainda tinha o tema verde; o ciano está no repositório. Mais correções de cor estão em branch, sem aprovação. A VM não foi acessada.
+> A versão no ar foi vista pela última vez em 05/12 e ainda tinha o tema verde; o ciano está no repositório. Mais correções de cor entraram na `main` em 27/12. A VM não foi acessada.
 
 O site público tem três áreas com objetivos diferentes:
 
