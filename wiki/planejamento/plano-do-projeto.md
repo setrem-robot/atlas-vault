@@ -30,7 +30,7 @@ Este é o plano central de evolução, não um diário. `PL-*` identifica entreg
 | PL-07 a PL-09 | Não começaram | — |
 | PL-10 | A confirmar com a equipe | Dados reais e o que o curso ainda pede |
 
-Nenhuma correção foi aprovada, homologada ou publicada. Achados e commits em [[wiki/planejamento/prioridades]].
+Em 26/12 as correções foram aprovadas em branches locais; corpo, nuvem, voz/rosto e IA foram homologados em software. Nada foi publicado nem testado no robô. Achados e commits em [[wiki/planejamento/prioridades]].
 
 ## O que foi conferido em 11/09
 

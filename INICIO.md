@@ -86,8 +86,8 @@ flowchart LR
 
 > [!warning] Auditoria e correções de 26/12
 > Cinco frentes (app, corpo, nuvem, IA, voz e rosto) foram auditadas: 121 achados novos.
-> A equipe está corrigindo em branches locais. **Nada foi aprovado, homologado,
-> publicado nem testado no robô ainda.** O corpo não liga com o código atual da
+> As correções estão em branches locais, aprovadas, e as do robô e da nuvem foram homologadas
+> em software. **Nada foi publicado nem testado no robô ainda.** O corpo não liga com o código atual da
 > `main` (CO-01). Lista em [[wiki/planejamento/prioridades|Prioridades]].
 
 > [!success] Funcionando e conferido no robô (10/09)
