@@ -11,7 +11,7 @@ status: referencia
 
 ## Objetivo atual
 
-Melhorar confiabilidade, organização e escalabilidade da Atlas, mantendo documentação clara para continuidade entre ferramentas e agentes. A revisão técnica de setembro e a auditoria de 26/12 estão resumidas em [[wiki/planejamento/prioridades|Prioridades]]. As correções começaram em 26/12, em branches locais `equipe/*`; nada foi aprovado, homologado nem publicado até aquela data.
+Melhorar confiabilidade, organização e escalabilidade da Atlas, mantendo documentação clara para continuidade entre ferramentas e agentes. A revisão técnica de setembro e a auditoria de 26/12 estão resumidas em [[wiki/planejamento/prioridades|Prioridades]]. As correções estão em branches locais `equipe/*`, aprovadas em 26/12. Corpo, nuvem, cara e IA foram homologados em software; o app foi aprovado, fora do roteiro. Até 26/12, 21:10, nada foi enviado, publicado nem testado no robô.
 
 ## Ordem de leitura
 
@@ -49,4 +49,4 @@ Arquivos `AGENTS.md` e referências em `CLAUDE.md` nos três repositórios apont
 
 ## Escopo desta etapa
 
-Em 26/12 a etapa é corrigir, validar e homologar. Cada correção passa por: branch, aprovação, homologação em software, publicação e validação no robô. Não afirmar que bugs foram corrigidos, que uma implantação ocorreu ou que documentos foram publicados. A próxima tarefa deve seguir o pedido concreto do usuário.
+Em 26/12, à noite, correção, aprovação e homologação em software terminaram para as branches atuais; faltam a publicação, que depende do dono, e a validação no robô. Cada correção passa por: branch, aprovação, homologação em software, publicação e validação no robô. Não afirmar que bugs foram resolvidos na `main` ou no robô, que uma implantação ocorreu ou que documentos foram publicados. A próxima tarefa deve seguir o pedido concreto do usuário.

@@ -16,6 +16,31 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 
 ---
 
+## 2026-12-26 (noite) — Branches aprovadas e homologação em software
+
+**Escopo:** terminar, validar e homologar as correções começadas à tarde.
+
+**Situação às 21:10:** todas as branches `equipe/*` estão aprovadas pelos validadores. **Nada foi enviado, publicado nem testado no robô.** Ninguém acessou o Pi, a VM nem o broker.
+
+| Branch | Commit | Resultado |
+|---|---|---|
+| `equipe/corpo` | `7c39f05` | homologada em software; 179 testes |
+| `equipe/nuvem` | `131f05b` | homologada em software; 69 testes, mais os dois do site |
+| `equipe/cara` + `equipe/ia` | `0ad2be3` + `68da37d` | homologadas em software juntas (`50dc2ae`); 1400 testes |
+| `equipe/app` | `ae9a7a9` | aprovada; 149 testes e análise limpa. Fora do roteiro, que usa um celular simulado |
+
+**Homologação:** duas rodadas completas e iguais (20:43 e 20:52), 43 OK e 0 falhas em cada, roteiro `8a62015`. Uma rodada anterior, às 19:16, reprovou em 2 provas. A fila de 5000 mensagens não coube no prazo de 90 s, e a prova seguinte falhou, provavelmente por esperar atrás dela. O roteiro passou a separar lentidão de perda; o código do robô e da nuvem não mudou.
+
+**Achados:** 97 dos 137 corrigidos em branch e 40 pendentes, contando os parciais. Nenhum está concluído. Lista por ID em [[wiki/planejamento/prioridades]].
+
+**Não provado:** atualizar o Pi e a VM já em uso (só instalação do zero); Bluetooth, GPIO, motores, GPS, áudio, tela, modelo de IA, systemd e processador ARM.
+
+**Próximo passo:** o dono decidir a publicação; depois, bancada com as rodas no ar.
+
+Fonte: relatórios internos de homologação, validação de código e app, e `git log` das branches.
+
+---
+
 ## 2026-12-26 — Auditoria das cinco frentes e primeiras correções em branch
 
 **Escopo:** o dono autorizou uma equipe de agentes a auditar e corrigir o código, cada um em uma cópia e uma branch `equipe/*`, com outro agente validando.

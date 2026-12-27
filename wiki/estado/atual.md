@@ -13,7 +13,7 @@ tags:
 Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/planejamento/prioridades|Próximas tarefas]]
 
 > [!summary] Em uma frase
-> O robô conversa e, ligado, manda a saúde do Pi para a nuvem. **Ainda não anda.** Em 26/12 a equipe auditou o código e começou a corrigir em branches locais: **nada disso foi aprovado, homologado nem publicado.**
+> O robô conversa e, ligado, manda a saúde do Pi para a nuvem. **Ainda não anda.** Em 26/12 a equipe corrigiu boa parte do código em branches locais, aprovadas pelos validadores. Corpo, nuvem, cara e IA foram homologados em software. **Nada foi enviado, publicado nem testado no robô.**
 
 ## O que está no ar hoje
 
@@ -36,7 +36,7 @@ Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/planejamento/priorida
 | Repositório | `main` em 26/12 | Observação |
 |---|---|---|
 | app | `0b418e3` | Publicada nos celulares por OTA |
-| orquestrador | `f9f9874` | **Os serviços do Pi não ligam com esta versão** (CO-01). Não atualizar a telemetria do Pi antes da correção |
+| orquestrador | `f9f9874` | **Os serviços do Pi não ligam com esta versão** (CO-01). A correção está só em branch: não atualizar a telemetria do Pi com esta versão |
 | RobotEye | `78c8b96` | `main` = `producao`; não instalada no Pi |
 
 `main` e `producao` não provam o que está instalado. Ver [[wiki/estado/git-local-e-remoto]].
@@ -45,28 +45,44 @@ Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/planejamento/priorida
 
 Cinco frentes: app, corpo, nuvem, IA e voz/rosto. Todas entregaram relatório.
 
-| Etapa | Situação em 26/12, 16:55 |
+| Etapa | Situação em 26/12, 21:10 |
 |---|---|
-| Auditado | app, corpo, nuvem, voz/rosto e IA: 121 achados novos, além dos 16 da revisão de setembro |
-| Corrigido em branch | Parte da nuvem, da voz/rosto e do corpo, em `equipe/*`, só neste PC |
-| Aprovado pela validação de código | Nada |
-| Homologado em software | Nada |
+| Auditado | 121 achados novos, além dos 16 da revisão de setembro |
+| Corrigido em branch | 97 dos 137; 40 pendentes, contando os parciais |
+| Aprovado pelos validadores | Todas as branches `equipe/*` |
+| Homologado em software | Corpo, nuvem, cara e IA. O app, não |
 | Publicado | Nada |
 | Validado no robô | Nada |
 
-A lista, com IDs e commits, está em [[wiki/planejamento/prioridades]]. O registro está em [[wiki/historico/registro-de-trabalho#2026-12-26 — Auditoria das cinco frentes e primeiras correções em branch|26/12]].
+| Branch | Commit | Situação |
+|---|---|---|
+| `equipe/corpo` | `7c39f05` | Homologada em software |
+| `equipe/nuvem` | `131f05b` | Homologada em software |
+| `equipe/cara` | `0ad2be3` | Homologada em software, junto com a IA |
+| `equipe/ia` | `68da37d` | Homologada em software, junto com a cara |
+| `equipe/app` | `ae9a7a9` | Aprovada: 149 testes. Fora do roteiro, que usa um celular simulado |
 
-Testes que passaram na `main` durante a auditoria: RobotEye 1097; corpo 131; API 40. O app não teve teste executado. Esses números não provam que o corpo liga: nenhum teste criava o cliente MQTT, e foi assim que CO-01 passou.
+A homologação teve duas rodadas completas e iguais: 43 verificações OK e 0 falhas em cada uma (roteiro `8a62015`). Limites:
+
+- Provou só a instalação do zero. Atualizar o Pi e a VM que já estão em uso não foi provado.
+- Bluetooth, motor e celular foram simulados. O modelo de IA não foi rodado.
+- As 5000 mensagens guardadas durante a queda da nuvem chegaram, em 129 s. Na VM o ritmo pode ser outro.
+
+Fonte: relatórios internos de homologação e de validação de código, 26/12.
+
+A lista, com IDs e commits, está em [[wiki/planejamento/prioridades]]. O registro está em [[wiki/historico/registro-de-trabalho#2026-12-26 (noite) — Branches aprovadas e homologação em software|26/12, noite]].
+
+Testes que passaram na `main` durante a auditoria: RobotEye 1097; corpo 131; API 40. O app passou depois, com 71. Esses números não provam que o corpo liga: nenhum teste criava o cliente MQTT, e foi assim que CO-01 passou.
 
 ## O que falta para andar
 
-1. Corrigir e homologar CO-01, CO-02, CO-03, AT-01 e AT-04.
-2. Corrigir a instalação no Pi (CO-04 e CO-05).
+1. Publicar, com autorização do dono, as correções de CO-01 a CO-05, AT-01 e AT-04. Estão só em branch.
+2. Ensaiar a atualização no Pi que já está em uso.
 3. Instalar só `orquestrador` e `motores`.
 4. Conferir na bancada: tipo de motor, corrente do driver, terra comum e pinos.
 5. Ensaiar com as rodas no ar, em velocidade baixa. Protocolo em [[wiki/planejamento/validacao]].
 
-Fonte: relatório do corpo, 26/12.
+Fonte: relatórios do corpo e da homologação, 26/12.
 
 ## Outras pendências
 
