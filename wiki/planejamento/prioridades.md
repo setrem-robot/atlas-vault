@@ -98,7 +98,7 @@ Evidência: **R** reproduzido em software · **E** análise estática (leitura d
 | CO-21 | P3 | Pulso dos motores disputa CPU com a IA | H | pendente |
 | CO-22 | P3 | `testar.sh` não roda os testes de `telemetria` | E | em andamento: homologado em software, `equipe/homologacao` `73db002`. É o roteiro usado nas duas rodadas |
 | CO-23 | P3 | Script de senha do broker apaga os outros usuários | E | pendente. O nome do script na ajuda foi corrigido (`equipe/nuvem` `4743f4c`); apagar os outros usuários continua |
-| CO-24 | P3 | Sem relógio no Pi, telemetria entra na hora errada | H | pendente |
+| CO-24 | P3 | Sem relógio no Pi, telemetria entra na hora errada | H | pendente. Visto no Pi em 26/12: sobe com a data do último desligamento |
 
 ### Aplicativo (APP)
 
@@ -147,7 +147,7 @@ Evidência: **R** reproduzido em software · **E** análise estática (leitura d
 | C-11 | P2 | Whisper e Kokoro não carregam | R | em andamento: homologado em software, `equipe/cara` `c776da9`. Testado com pacotes falsos |
 | C-12 | P2 | Salvar troca voz e persona sem ninguém pedir | E | em andamento: homologado em software, `equipe/cara` `20c37e5`, `976e107` |
 | C-13 | P2 | Exibição de dados externos na página do robô 🔒 | E | em andamento: homologado em software, `equipe/cara` `f2b15d5` |
-| C-14 | P2 | Sem microfone no arranque, surda até reiniciar | E | pendente |
+| C-14 | P2 | Sem microfone no arranque, surda até reiniciar | E | pendente. Visto no Pi em 26/12: sem placa de som no arranque, a escuta não voltou |
 | C-15 | P2 | Laço de "Não entendi. Pode repetir?" | E/R | em andamento, **parcial**: `equipe/cara` `938e1ed`. "Desculpa", "piada" e "kkkk" passam; outras palavras soltas ainda repetem o pedido |
 | C-16 | P2 | A atualização não reinicia a ponte BLE | E | em andamento: homologado em software, `equipe/cara` `c9091a7` |
 | C-17 | P2 | A verificação de saúde não vê a face | E | em andamento: homologado em software, `equipe/cara` `c9091a7` |

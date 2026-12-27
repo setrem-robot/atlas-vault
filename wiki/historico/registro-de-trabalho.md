@@ -16,6 +16,26 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 
 ---
 
+## 2026-12-26 (22h) — Pi conferido, só leitura
+
+**Escopo:** ver como o robô está e o que otimizar, a pedido do dono. Nada foi alterado, instalado nem reiniciado. O `.env` e as senhas não foram lidos.
+
+**Bom:** nenhum serviço em falha; 42 a 67 °C no período ligado; sem queda de tensão; 5,7 GB livres; modelo de IA já carregado; página da configuração responde em 1 ms. Os pinos dos motores não colidem com as duas seriais ligadas no Pi. `LLM_NUM_THREAD=2` já é o melhor valor medido.
+
+**Achados:**
+
+- **Sem placa de som USB.** A escuta desistiu ao ligar e não tenta de novo (confirma C-14).
+- **Ponte com a nuvem fora.** Nenhuma conexão de saída; cerca de 1,7 mil mensagens guardadas no broker do Pi, crescendo. Atualizar a nuvem (`equipe/nuvem`) antes de religar: a versão antiga guarda só 1000 mensagens e pode perder o excesso. Risco inferido do ensaio de 26/12, não visto na VM.
+- **Publicar em `producao` instala sozinho** no próximo boot. A versão `78c8b96` entrou assim, e a face subiu duas vezes. O atualizador em uso ainda é o antigo, sem as correções C-05 e C-06.
+- **Relógio atrasado ao ligar:** os serviços sobem com a data do último desligamento, até a internet acertar (confirma CO-24). O Pi 5 tem relógio próprio, mas ele não segurou a hora: provável falta da bateria.
+- **Limite de memória não funciona:** o kernel sobe com `cgroup_disable=memory`, então `MemoryMax` não teria efeito.
+- **Face parada usa 22 a 26% de um núcleo**, a 30 quadros por segundo.
+- **Boot em 25 s**, dos quais cerca de 10 s esperando a rede.
+- Diagnóstico térmico de outubro ainda grava e sincroniza o cartão a cada minuto.
+- 147 pacotes do sistema com atualização pendente.
+
+**Limite:** não houve conversa, movimento nem medida de velocidade do modelo.
+
 ## 2026-12-26 (noite) — Branches aprovadas e homologação em software
 
 **Escopo:** terminar, validar e homologar as correções começadas à tarde.
