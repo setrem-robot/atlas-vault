@@ -16,6 +16,25 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 
 ---
 
+## 2026-12-26 (fim da noite) — PRs abertos e segunda rodada
+
+**Autorizado pelo dono:** aplicar as melhorias, enviar aos repositórios e pesquisar projetos parecidos.
+
+**Enviado, nada juntado na `main`:**
+
+| PR | Conteúdo |
+|---|---|
+| [orquestrador #33](https://github.com/setrem-robot/orquestrador/pull/33) | Corpo |
+| [orquestrador #34](https://github.com/setrem-robot/orquestrador/pull/34) | Nuvem e site |
+| [orquestrador #35](https://github.com/setrem-robot/orquestrador/pull/35) | Testes e homologação; juntar depois dos dois acima |
+| [atlas_ai_v2 #44](https://github.com/setrem-robot/atlas_ai_v2/pull/44) | IA |
+| [atlas_ai_v2 #45](https://github.com/setrem-robot/atlas_ai_v2/pull/45) | Voz, rosto, página e Bluetooth; juntar com o #33 |
+| [aplicativo #25](https://github.com/setrem-robot/aplicativo/pull/25) | App; juntar publica nos celulares |
+
+O conteúdo enviado é idêntico ao homologado. Algumas mensagens de commit foram simplificadas, então os códigos dos commits de corpo, nuvem, IA e cara no GitHub diferem dos citados neste vault.
+
+**Segunda rodada, em andamento, ainda sem validação:** som que volta sozinho, face mais leve parada, ingestor em lote sem linha repetida, backup do banco, ajuste do Pi por script, testes do app em PR. Pesquisa em [[wiki/planejamento/onde-queremos-ir]].
+
 ## 2026-12-26 (22h) — Pi conferido, só leitura
 
 **Escopo:** ver como o robô está e o que otimizar, a pedido do dono. Nada foi alterado, instalado nem reiniciado. O `.env` e as senhas não foram lidos.

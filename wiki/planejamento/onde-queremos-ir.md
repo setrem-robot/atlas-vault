@@ -45,5 +45,24 @@ Autonomia para seguir rotas aparece como possibilidade futura porque o protocolo
 - [[wiki/diario/2026-09-09|Instrução do usuário e registro da sessão]]
 - [[wiki/historico/onde-estamos]]
 
+
+## Projetos parecidos e o que aproveitar
+
+Pesquisa de 26/12/2026. São ideias a testar, não resultados no nosso robô. O código do Max Headbox é GPL: usar como inspiração, sem copiar.
+
+| Fonte | O que faz | Para a Atlas |
+|---|---|---|
+| [Reachy Mini](https://github.com/pollen-robotics/reachy_mini_conversation_app) | A pessoa interrompe a fala; a expressão acompanha a frase; mostra a demora de cada resposta | Interromper a Atlas falando; humor do rosto por frase; tempo por etapa na página |
+| [Max Headbox](https://github.com/syxanash/maxheadbox) | Assistente local no Pi 5 com ferramentas; as perigosas pedem confirmação | Confirmar antes de qualquer ação física pedida por voz |
+| [openWakeWord](https://github.com/dscripka/openWakeWord) | Palavra de despertar leve; detector de voz e redução de ruído opcionais. Modelos prontos só em inglês | Treinar "Atlas" em português e comparar com o Vosk no campus |
+| [Eco no PipeWire](https://man.archlinux.org/man/extra/libpipewire/libpipewire-module-echo-cancel.7.en) | Remove a própria voz do microfone; há relatos de resultado irregular | Requisito para interromper a fala; antes, testar viva-voz USB com cancelamento próprio |
+| [2 núcleos no Pi 5](https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/) | Modelo pequeno rende mais com 2 núcleos que com 4 | Já fazemos assim, por medida própria |
+| [WayWiseR](https://deepwiki.com/das-rise/WayWiseR/3-safety-and-command-arbitration) | Uma última barreira antes do motor zera a velocidade no silêncio e já liga em parada | Temos o vigia de 1 s; avaliar 0,5 s e ligar travado. Botão físico continua necessário |
+| [Ingestão sem perda](https://www.tigerdata.com/blog/designing-iiot-ingest-that-survives-cut-uplink) | Chave única com a hora, e repetida é ignorada | Em andamento na segunda rodada |
+| [Sistema de arquivos resistente](https://pip-assets.raspberrypi.com/categories/685-app-notes-guides-whitepapers/documents/RP-003610-WP-3-Making%20a%20more%20resilient%20file%20system.pdf) | Aviso de bateria acabando, para desligar direito; cartão somente leitura | Desligamento limpo pela bateria; menos escrita no cartão |
+| [Robô de recepção do IPB](https://bibliotecadigital.ipb.pt/bitstreams/46b5c652-5aad-4291-8584-3edd8f56e985/download) | Guia de universidade | Responder só com base em fatos conferidos da SETREM |
+
+Ordem sugerida: áudio de volta e medido no robô, interromper a fala, palavra de despertar própria, base de fatos conferida.
+
 ---
 [[INICIO|Início]] · [[wiki/meta/fontes|Fontes e limites da documentação]]
