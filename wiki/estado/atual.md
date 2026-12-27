@@ -28,7 +28,7 @@ Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/planejamento/priorida
 | Serviço `telemetria` (saúde do Pi) | Publica a cada 30 s no broker do Pi, com o código de setembro (`ad9b24d`). **A ponte com a nuvem está fora**: as mensagens ficam guardadas no Pi | 26/12 | mesmo registro |
 | Roteador, motores, GPS e Wi-Fi | **Não instalados.** Por isso o robô não anda | 12/09 | `orquestrador/MAPA-COMUNICACAO.md` §0 |
 | Nuvem (broker, banco, API, site) | Na VM do LARCC desde 02/10 | 02/10 | [[wiki/modulos/nuvem]] |
-| Site | No ar com o tema verde antigo; o ciano está no repositório e não foi publicado | 05/12 | [[wiki/historico/registro-de-trabalho#2026-12-05 — Véspera da apresentação: gráficos de evolução e dados do passado\|registro de 05/12]] |
+| Site | **Fora do ar em 27/12:** o endereço não existe no DNS. Visto pela última vez em 05/12, com o tema verde antigo; o ciano está no repositório | 27/12 | [[wiki/historico/registro-de-trabalho#2026-12-05 — Véspera da apresentação: gráficos de evolução e dados do passado\|registro de 05/12]] |
 | App | 1.3.0+18 com patch OTA 3, publicado; ainda não conferido num celular | 27/12 | [[wiki/historico/registro-de-trabalho]] |
 
 ## Versões do código

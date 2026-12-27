@@ -36,6 +36,10 @@ Os PRs #33, #34, #35, #44 e #45 foram juntados em 26/12.
 
 **Fora da `main`:** o workflow de testes do app (`d355ff6`), porque o login do GitHub não tem a permissão `workflow`.
 
+**Documentação:** o dono decidiu manter este vault público. Criado o [[README|Conheça a Atlas]], para leigos, com três imagens novas em `anexos/`.
+
+**Visto de passagem:** o endereço do site não existe no DNS.
+
 **Não feito:** instalar no Pi, atualizar a VM, testar no robô, ligar motores.
 
 ## 2026-12-26 (fim da noite) — PRs abertos e segunda rodada

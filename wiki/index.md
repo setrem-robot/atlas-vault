@@ -2,7 +2,7 @@
 title: "Mapa da documentação"
 tipo: indice
 estado_documental: revisado
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 tags:
   - atlas
   - indice
@@ -22,6 +22,7 @@ tags:
 
 | Nota | O que responde |
 |---|---|
+| [[README\|Conheça a Atlas]] | O projeto em linguagem simples, com imagens |
 | [[wiki/meta/glossario\|Glossário]] | O que cada sigla e termo quer dizer aqui |
 | [[wiki/arquitetura/visao-geral\|Arquitetura]] | Quem faz o quê, e onde cada programa roda |
 | [[wiki/arquitetura/como-funciona\|Como funciona]] | O caminho de um toque e de uma pergunta |

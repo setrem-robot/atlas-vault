@@ -2,7 +2,7 @@
 title: "Como funciona — do toque à informação"
 tipo: arquitetura
 estado_documental: revisado
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 tags:
   - atlas
   - arquitetura
@@ -11,7 +11,7 @@ tags:
 # Como funciona — do toque à informação
 
 > [!warning] Caminho do código, não do robô
-> Conferido no código em 26/12/2026 (app `0b418e3`, orquestrador `f9f9874`, RobotEye `78c8b96`). No robô, o comando para no passo 2: roteador e motores não estão instalados. E com esta `main` eles nem ligam (CO-01 em [[wiki/planejamento/prioridades]]).
+> Conferido no código em 26/12/2026 (app `0b418e3`, orquestrador `f9f9874`, RobotEye `78c8b96`). No robô, o comando para no passo 2: roteador e motores não estão instalados. Com a `main` conferida aqui eles nem ligavam (CO-01, corrigido em 27/12). Versão simples, com imagem, em [[README|Conheça a Atlas]].
 
 ## Um comando de frente
 

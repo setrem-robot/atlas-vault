@@ -3,7 +3,7 @@ cssclasses: [atlas-home]
 title: "Atlas — conhecimento do projeto"
 projeto: Atlas
 tipo: painel
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 status: referencia
 tags:
   - atlas
@@ -23,6 +23,9 @@ tags:
 > pensa e fala, e um aplicativo que dirige e mostra por onde ele andou.
 > São **três repositórios que rodam sozinhos** e precisam falar a mesma língua
 > nas fronteiras — este vault é o mapa dessas fronteiras.
+
+> [!tip] Não é da área de tecnologia?
+> Comece por [[README|Conheça a Atlas]]: a mesma história em linguagem simples, com imagens.
 
 ---
 
@@ -84,11 +87,10 @@ flowchart LR
 
 ## Onde estamos hoje
 
-> [!warning] Auditoria e correções de 26/12
-> Cinco frentes (app, corpo, nuvem, IA, voz e rosto) foram auditadas: 121 achados novos.
-> As correções estão em branches locais, aprovadas, e as do robô e da nuvem foram homologadas
-> em software. **Nada foi publicado nem testado no robô ainda.** O corpo não liga com o código atual da
-> `main` (CO-01). Lista em [[wiki/planejamento/prioridades|Prioridades]].
+> [!success] Correções na `main` em 27/12
+> 105 dos 137 defeitos conhecidos estão corrigidos, aprovados e homologados em software, e o app
+> foi publicado (patch 3). **O Pi e a VM seguem na versão antiga: nada disso foi testado no robô.**
+> Lista em [[wiki/planejamento/prioridades|Prioridades]].
 
 > [!success] Funcionando e conferido no robô (10/09)
 > Face, voz e conversa de pé · escuta reconhecendo **durante** a fala · voz
@@ -102,10 +104,11 @@ flowchart LR
 > fala · Pi enxuto (disco 43%). Ver [[wiki/estado/atual|Estado atual]].
 
 > [!danger] Aberto, em ordem de impacto
-> 1. **Serviços do orquestrador não instalados** — é o que impede o robô de andar. Antes de instalar, corrigir CO-01 a CO-05.
+> 1. **Serviços do orquestrador não instalados** — é o que impede o robô de andar. CO-01 a CO-05 estão corrigidos na `main`; falta instalar.
 > 2. **O modelo errava fatos** — mitigado em 22/11 pelo modelo treinado (64/72); os erros restantes estão na prova. Ver [[wiki/estado/divergencias]].
 > 3. **Palavra de despertar** — o Vosk pequeno ouvia "classe" no lugar de "Atlas"; o `vosk-pt-atlas` (22/11) foi refeito para entender a Atlas. Precisão com voz humana no campus ainda não ensaiada.
-> 4. **16 achados da revisão técnica** (AT-01 a AT-16) e 121 da auditoria de 26/12: só o AT-02 tem correção na `main`, e ainda sem aceite completo.
+> 4. **32 defeitos ainda pendentes** dos 137 da revisão de setembro e da auditoria de 26/12.
+> 5. **Site fora do ar:** em 27/12 o endereço `atlas.kerlonr.com.br` não existe no DNS.
 
 ---
 
