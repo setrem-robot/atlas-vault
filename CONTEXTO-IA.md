@@ -49,4 +49,4 @@ Arquivos `AGENTS.md` e referências em `CLAUDE.md` nos três repositórios apont
 
 ## Escopo desta etapa
 
-Em 27/12, as correções aprovadas e homologadas em software entraram na `main` (orquestrador `b4d984a`, RobotEye `c127662`, app `128da02`). **Falta instalar no Pi e na VM e validar no robô.** Cada correção passa por: branch, aprovação, homologação em software, publicação e validação no robô. Não afirmar que bugs foram resolvidos no robô, que uma implantação ocorreu ou que documentos foram publicados. A próxima tarefa deve seguir o pedido concreto do usuário.
+Em 27/12, as correções aprovadas e homologadas em software entraram na `main` (orquestrador `b4d984a`, RobotEye `b9cb1ae`, app `128da02`). **Falta instalar no Pi e na VM e validar no robô.** Cada correção passa por: branch, aprovação, homologação em software, publicação e validação no robô. Não afirmar que bugs foram resolvidos no robô, que uma implantação ocorreu ou que documentos foram publicados. A próxima tarefa deve seguir o pedido concreto do usuário.

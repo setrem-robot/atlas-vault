@@ -10,7 +10,7 @@ tags:
 
 # Estado atual
 
-Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/planejamento/prioridades|Próximas tarefas]]
+Atualizado: **2026-12-27** · [[INICIO|Início]] · [[wiki/planejamento/prioridades|Próximas tarefas]]
 
 > [!summary] Em uma frase
 > O robô conversa e, ligado, manda a saúde do Pi para a nuvem. **Ainda não anda.** Em 27/12 as correções da equipe, aprovadas e homologadas em software, entraram na `main` dos três repositórios. **O Pi e a VM continuam na versão antiga, e nada disso foi testado no robô.**
@@ -22,7 +22,7 @@ Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/planejamento/priorida
 | Peça | Situação | Conferido em | Fonte |
 |---|---|---|---|
 | Pi 5 | Ligado e estável: 42 a 67 °C (mediana 60), sem queda de tensão, 5,7 GB de memória livres, 36% do cartão em uso | 26/12 | [[wiki/historico/registro-de-trabalho#2026-12-26 (22h) — Pi conferido, só leitura\|registro de 26/12, 22h]] |
-| Face, voz, conversa e ponte BLE | Na versão `78c8b96`, com a telemetria de escuta e IA: o Pi se atualizou sozinho ao ligar. **Sem placa de som USB: não ouve nem fala** | 26/12 | mesmo registro |
+| Face, voz, conversa e ponte BLE | Na versão `78c8b96`. A placa de som USB voltou, mas **o robô quase não entende quem fala**: o microfone chega estourado e com zumbido de tomada. A correção está na `main`, sem instalar | 27/12 | [[wiki/historico/registro-de-trabalho#2026-12-27 (noite) — Conversa: ouvir com ruído, reagir ao nome e responder mais cedo\|registro de 27/12, noite]] |
 | IA | `atlas-qwen-r2`, só local: 64/72 na prova, 48/56 na bateria de conversas. O corretor aceita algumas respostas erradas (IA-05): ler como indicação | 22/11 | mesmo registro |
 | Escuta | `vosk-pt-atlas`: 79% de frases certas no Pi, com áudio de teste. Voz humana no campus **não validada** | 22/11 | [[wiki/modulos/roboteye]] |
 | Serviço `telemetria` (saúde do Pi) | Publica a cada 30 s no broker do Pi, com o código de setembro (`ad9b24d`). **A ponte com a nuvem está fora**: as mensagens ficam guardadas no Pi | 26/12 | mesmo registro |
@@ -37,7 +37,7 @@ Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/planejamento/priorida
 |---|---|---|
 | app | `128da02` | A `main` publica nos celulares por OTA |
 | orquestrador | `b4d984a` | CO-01 corrigido. **Não instalada** no Pi nem na VM |
-| RobotEye | `c127662` | **Não instalada.** O Pi roda `producao`, em `78c8b96` |
+| RobotEye | `b9cb1ae` | **Não instalada.** O Pi roda `producao`, em `78c8b96` |
 
 `main` e `producao` não provam o que está instalado. Ver [[wiki/estado/git-local-e-remoto]].
 
@@ -59,8 +59,7 @@ Cinco frentes: app, corpo, nuvem, IA e voz/rosto. Todas entregaram relatório.
 |---|---|---|
 | `equipe/corpo` | `9c71833` | Homologada em software |
 | `equipe/nuvem` | `23bfdfd` | Homologada em software |
-| `equipe/cara` | `b1da8ab` | Homologada em software, junto com a IA |
-| `equipe/ia` | `e195f18` | Homologada em software, junto com a cara |
+| `equipe/cara` e `equipe/ia` | `662e753`, juntas | Homologadas em software na noite de 27/12 |
 | `equipe/app` | `0ed8132` | Aprovada: 163 testes. Fora do roteiro, que usa um celular simulado |
 
 A homologação final, em 27/12, teve duas rodadas completas e iguais: 43 verificações OK e 0 falhas em cada uma (roteiro `8a62015`). Limites:

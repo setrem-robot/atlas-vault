@@ -16,6 +16,37 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 
 ---
 
+## 2026-12-27 (noite) — Conversa: ouvir com ruído, reagir ao nome e responder mais cedo
+
+**Pedido do dono:** chamar "Atlas" e ela responder na hora, avisar quando estiver pensando e nunca mostrar erro técnico na tela.
+
+**Causa achada no robô (só medição, sem gravar):** o microfone chegava com som estourado. Com o ganho em 13 de 16, que o próprio script de instalação punha, 19% das amostras batiam no máximo, por causa de um zumbido de tomada (60 e 120 Hz) na entrada. Em 8 de 16, nenhuma. O zumbido vem do cabo, do adaptador ou do aterramento e continua lá.
+
+**O que entrou** ([atlas_ai_v2 #47](https://github.com/setrem-robot/atlas_ai_v2/pull/47), `main` em `b9cb1ae`):
+
+- O robô baixa o ganho sozinho quando o som estoura; o padrão do script caiu de 80% para 50%.
+- Filtro que tira o zumbido antes do reconhecimento.
+- O rosto e o som reagem quando o nome aparece, sem esperar a frase fechar.
+- Se a resposta passa de 1 s, ela diz uma frase curta ("Hmm, deixa eu ver").
+- A fala começa na primeira vírgula. "Oi", "bom dia" e "obrigado" não passam pelo modelo.
+- Placa ou microfone ligado com o robô funcionando passa a valer em segundos.
+- A tela só mostra frases simples.
+
+**Medido no PC, com voz sintética e zumbido simulado, 57 frases por linha:**
+
+| Voz fraca | Ganho 13 | Ganho 9 |
+|---|---|---|
+| Reconheceu "Atlas" | 50 | 57 |
+| Palavras erradas | 24,7% | 7,0% |
+
+Num teste mais difícil, o nome foi reconhecido em 98% das vezes no silêncio, 72% de perto com muito ruído e 33% de longe com muito ruído. Detalhe em `TREINO-E-OTIMIZACAO.md` do RobotEye. Um detector só para o nome está em treino.
+
+**Evidência:** revisão aprovada, suíte completa verde e duas rodadas de homologação iguais (43 OK, 0 falhas). Uma rodada anterior reprovou por um teste que não valia para o administrador; só o teste mudou.
+
+**Limite:** **não instalado e não testado no robô.** Falta voz de gente, a 1 m, e o tempo de reação no Raspberry Pi.
+
+---
+
 ## 2026-12-27 (madrugada) — Tudo na `main`
 
 **Autorizado pelo dono:** validar e juntar todos os PRs, inclusive o do app, que publica nos celulares.

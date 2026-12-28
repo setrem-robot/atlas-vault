@@ -43,6 +43,10 @@ Em 09/09, `a88c2dd` tornou Vosk o padrão e `e1b26d7` acrescentou silêncio ante
 
 O código também inclui sinais sonoros de escuta, finalização por silêncio, controle de concorrência entre escuta e inferência, correções de contexto e `keep_alive`. Há recuperação da captura/saída quando o dispositivo de áudio USB reaparece.
 
+## Atualização 2026-12-27 — conversa mais rápida e microfone com ruído
+
+Na `main` (`b9cb1ae`), **ainda não instalada no robô**: filtro de zumbido (`hearing/zumbido.py`), ganho que desce sozinho quando o som estoura (`hearing/ganho.py`), reação ao nome antes de a frase fechar e frase de espera depois de 1 s (`speech/espera.py`). Enquanto fala, a Atlas não escuta, senão responderia à própria voz. Medidas e limites no [[wiki/historico/registro-de-trabalho#2026-12-27 (noite) — Conversa: ouvir com ruído, reagir ao nome e responder mais cedo|registro de 27/12]].
+
 ## Atualização 2026-09-21 — voz corrigida e switch de IA
 
 Implantado e verificado no Pi (`producao` `a5c73c5`). Ver [[wiki/historico/registro-de-trabalho#2026-09-21 — Conserto da voz e da ponte BLE, switch IA local/nuvem no app|registro de 21/09]].

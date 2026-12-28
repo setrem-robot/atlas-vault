@@ -60,7 +60,7 @@ Situação em 27 de dezembro de 2026:
 
 | | Situação |
 |---|---|
-| ✅ Conversar por voz | Funciona no robô. Falta testar com bastante gente falando em volta. |
+| 🟡 Conversar por voz | Já conversou no robô, mas hoje ele quase não entende: o microfone está com ruído. A correção está pronta e falta instalar. |
 | ✅ Rosto com expressões | Funciona no robô. |
 | ✅ Aplicativo | Publicado para Android. |
 | 🟡 Melhorias mais recentes | Prontas e testadas no computador. Falta instalar no robô. |
