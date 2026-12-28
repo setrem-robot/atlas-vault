@@ -2,7 +2,7 @@
 title: "RobotEye — IA, escuta, voz, face e painel"
 tipo: modulo
 estado_documental: revisado
-atualizado: 2026-12-26
+atualizado: 2026-12-28
 tags:
   - atlas
   - modulo
@@ -45,7 +45,9 @@ O código também inclui sinais sonoros de escuta, finalização por silêncio, 
 
 ## Atualização 2026-12-27 — conversa mais rápida e microfone com ruído
 
-Na `main` (`b9cb1ae`), **ainda não instalada no robô**: filtro de zumbido (`hearing/zumbido.py`), ganho que desce sozinho quando o som estoura (`hearing/ganho.py`), reação ao nome antes de a frase fechar e frase de espera depois de 1 s (`speech/espera.py`). Enquanto fala, a Atlas não escuta, senão responderia à própria voz. Medidas e limites no [[wiki/historico/registro-de-trabalho#2026-12-27 (noite) — Conversa: ouvir com ruído, reagir ao nome e responder mais cedo|registro de 27/12]].
+Na `main` (desde `b9cb1ae`), **ainda não instalada no robô**: filtro de zumbido (`hearing/zumbido.py`), ganho que desce sozinho quando o som estoura (`hearing/ganho.py`), reação ao nome antes de a frase fechar e frase de espera depois de 1 s (`speech/espera.py`). Enquanto fala, a Atlas não escuta, senão responderia à própria voz. Medidas e limites no [[wiki/historico/registro-de-trabalho#2026-12-27 (noite) — Conversa: ouvir com ruído, reagir ao nome e responder mais cedo|registro de 27/12]].
+
+Em 28/12 entrou o detector do nome pelo som (`hearing/nomeSom.py`, `main` em `357ebde`), que confere o "Atlas" escrito pelo Vosk. **Desligado de fábrica** (`ROBOTEYE_HEARING_NOME_DETECTOR=false`) até medir o peso no Pi. Para conferir o microfone, `scripts/testar-microfone.sh`. Ver o [[wiki/historico/registro-de-trabalho#2026-12-28 (madrugada) — Detector do nome "Atlas" e teste do microfone|registro de 28/12]].
 
 ## Atualização 2026-09-21 — voz corrigida e switch de IA
 

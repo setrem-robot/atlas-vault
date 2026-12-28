@@ -2,7 +2,7 @@
 title: "Prioridades — a fila de trabalho"
 tipo: planejamento
 estado_documental: revisado
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 tags:
   - atlas
   - planejamento
@@ -15,7 +15,7 @@ tags:
 Atualizado: **2026-12-26** · [[INICIO|Início]] · [[wiki/revisoes/2026-09-09-revisao-tecnica|Evidências e critérios de aceite dos AT]]
 
 > [!warning] Nada desta lista está concluído
-> Em 27/12, 105 dos 137 itens têm correção na `main` (orquestrador `b4d984a`, RobotEye `b9cb1ae`, app `128da02`). Corpo, nuvem, cara e IA passaram na homologação em software; o app foi aprovado, mas ficou fora do roteiro. **Nada foi instalado no Pi ou na VM, nem testado no robô.** Onde a tabela diz "em branch", a correção já está na `main`.
+> Em 27/12, 105 dos 137 itens têm correção na `main` (orquestrador `b4d984a`, RobotEye `357ebde`, app `128da02`). Corpo, nuvem, cara e IA passaram na homologação em software; o app foi aprovado, mas ficou fora do roteiro. **Nada foi instalado no Pi ou na VM, nem testado no robô.** Onde a tabela diz "em branch", a correção já está na `main`.
 
 > [!warning] Controle primeiro
 > CO-01, CO-02, CO-03, AT-01 e AT-04 têm correção na `main`, ainda não instalada: instalar e validar na bancada antes de qualquer movimento real. Esta lista não autoriza implantação.

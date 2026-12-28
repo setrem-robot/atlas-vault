@@ -2,7 +2,7 @@
 title: "Registro de trabalho"
 tipo: historico
 estado_documental: em_uso
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 tags:
   - atlas
   - historico
@@ -13,6 +13,31 @@ tags:
 Exigido por `AGENTS.md`: cada tarefa que altera software, implanta ou valida deixa uma linha aqui, com escopo, branch e evidência. Entradas mais recentes no topo.
 
 Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[wiki/historico/linha-do-tempo]] e [[wiki/diario/2026-09-09]].
+
+---
+
+## 2026-12-28 (madrugada) — Detector do nome "Atlas" e teste do microfone
+
+**Em palavras simples:** o robô ganhou um segundo "ouvido" que só conhece uma palavra, o nome dele. Ele confere se quem falou disse mesmo "Atlas", e não "atlântico" ou "aplausos". Está pronto, mas **desligado**, até medirmos quanto pesa no robô.
+
+**O que entrou** ([atlas_ai_v2 #48](https://github.com/setrem-robot/atlas_ai_v2/pull/48), `main` em `357ebde`):
+
+- Detector do nome pelo som, junto com o reconhecedor atual (Vosk). Vale só para o rosto reagir; a pergunta continua sendo entendida pelo Vosk. Se só o detector ouviu o nome, o rosto vira e ela não diz "Oi?".
+- `testar-microfone.sh` e a avaliação da escuta (`avaliar.py`) voltaram a abrir. Eles quebraram na troca do filtro de zumbido, no #47. O teste do microfone agora usa a mesma placa do robô e avisa se o som está estourando.
+- Testes para nove pontos que nenhum teste cobria.
+
+**Medido no PC, com vozes sintéticas:**
+
+| Situação | Só o Vosk | Os dois juntos |
+|---|---|---|
+| Palavra parecida que fez o rosto virar, no silêncio | 12% | 0% |
+| Ouviu o nome de perto, com muito ruído | 80% | 89% |
+| Ouviu o nome de longe, com ruído | 73% | 78% |
+| Reagiu à toa em 3 h 30 de fala lida | 24 vezes | 3 a 6 vezes |
+
+**Evidência:** revisão aprovada depois de duas devoluções, testes verdes no Linux e no Windows, e duas rodadas de homologação iguais (43 OK, 0 falhas).
+
+**Limite:** amostra pequena e nenhuma voz de gente. No silêncio, ouve o nome 1 ponto a menos (98% contra 99%). **Não instalado.** Antes de ligar, medir processador e atraso no Raspberry Pi com o robô inteiro funcionando. Detalhe em `TREINO-E-OTIMIZACAO.md` do RobotEye.
 
 ---
 
@@ -39,7 +64,7 @@ Esta nota não existia até 09/09; entradas anteriores a essa data estão em [[w
 | Reconheceu "Atlas" | 50 | 57 |
 | Palavras erradas | 24,7% | 7,0% |
 
-Num teste mais difícil, o nome foi reconhecido em 98% das vezes no silêncio, 72% de perto com muito ruído e 33% de longe com muito ruído. Detalhe em `TREINO-E-OTIMIZACAO.md` do RobotEye. Um detector só para o nome está em treino.
+Num teste mais difícil, o nome foi reconhecido em 98% das vezes no silêncio, 72% de perto com muito ruído e 33% de longe com muito ruído. Detalhe em `TREINO-E-OTIMIZACAO.md` do RobotEye. O detector só para o nome ficou pronto no dia seguinte (entrada acima).
 
 **Evidência:** revisão aprovada, suíte completa verde e duas rodadas de homologação iguais (43 OK, 0 falhas). Uma rodada anterior reprovou por um teste que não valia para o administrador; só o teste mudou.
 

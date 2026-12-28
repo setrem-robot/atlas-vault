@@ -2,7 +2,7 @@
 title: "Estado atual — o que funciona hoje"
 tipo: estado
 estado_documental: revisado
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 tags:
   - atlas
   - estado
@@ -37,7 +37,7 @@ Atualizado: **2026-12-27** · [[INICIO|Início]] · [[wiki/planejamento/priorida
 |---|---|---|
 | app | `128da02` | A `main` publica nos celulares por OTA |
 | orquestrador | `b4d984a` | CO-01 corrigido. **Não instalada** no Pi nem na VM |
-| RobotEye | `b9cb1ae` | **Não instalada.** O Pi roda `producao`, em `78c8b96` |
+| RobotEye | `357ebde` | **Não instalada.** O Pi roda `producao`, em `78c8b96` |
 
 `main` e `producao` não provam o que está instalado. Ver [[wiki/estado/git-local-e-remoto]].
 
